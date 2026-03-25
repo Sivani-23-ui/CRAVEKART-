@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraveKart - Food Delivery App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <nav>
+      <a href="index.html" class="logo">🍔 CraveKart</a>
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search for restaurants or dishes...">
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn" id="favBtn">❤️ Favorites</button>
+        <button class="nav-btn" id="ordersBtn">Orders</button>
+        <div class="cart-icon-wrapper">
+          <button class="nav-btn" id="cartBtn">🛒 Cart</button>
+          <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+        </div>
+        <button class="nav-btn" id="profileBtn">👤 Account</button>
+        <button class="nav-btn" id="adminBtn" style="display:none;">🛠️ Admin</button>
+        <button class="nav-btn" id="restBtn" style="display:none;">🏪 Restaurant</button>
+        <button class="nav-btn" id="logoutBtn" style="display:none;">Logout</button>
+        <button class="login-btn" id="loginBtn">Login</button>
+        <button class="signup-btn" id="signupBtn">Sign Up</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Order Food Online</h1>
+      <p>Discover your favorite restaurants and get fast delivery to your doorstep</p>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="pizza">Pizza</button>
+    <button class="filter-btn" data-filter="burger">Burger</button>
+    <button class="filter-btn" data-filter="chinese">Chinese</button>
+    <button class="filter-btn" data-filter="indian">Indian</button>
+    <button class="filter-btn" data-filter="desserts">Desserts</button>
+    <button class="filter-btn" data-filter="beverages">Beverages</button>
+  </div>
+
+  <!-- Restaurants Container -->
+  <div class="restaurants-container">
+    <div class="restaurants-header">
+      <div class="restaurants-copy">
+        <h2>Top Restaurants</h2>
+        <p>Tap the heart on any restaurant card to save it to your favorites list and revisit it anytime from the top menu.</p>
+      </div>
+      <div class="section-chip">Curated for your cravings</div>
+    </div>
+    <div class="restaurants-grid" id="restaurantsGrid">
+      <div class="loading">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>Login</span>
+        <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••" required>
+        </div>
+        <div class="form-group">
+          <label>Account Type</label>
+          <select id="loginUserType">
+            <option value="user">Customer</option>
+            <option value="restaurant">Restaurant</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+      <p style="margin-top: 16px; text-align: center; color: #666;">
+        Don't have account? <a href="#" onclick="switchModal('loginModal', 'signupModal')" style="color: var(--primary-color); text-decoration: none;">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Sign Up Modal -->
+  <div class="modal" id="signupModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>Sign Up</span>
+        <button class="close-btn" onclick="closeModal('signupModal')">&times;</button>
+      </div>
+      <form id="signupForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signupEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="signupPhone" placeholder="+91 XXXXXXXXXX" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" placeholder="••••••" required>
+        </div>
+        <div class="form-group">
+          <label>Account Type</label>
+          <select id="signupUserType" required>
+            <option value="user">Customer</option>
+            <option value="restaurant">Restaurant</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Sign Up</button>
+      </form>
+      <p style="margin-top: 16px; text-align: center; color: #666;">
+        Already have account? <a href="#" onclick="switchModal('signupModal', 'loginModal')" style="color: var(--primary-color); text-decoration: none;">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About CraveKart</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Partnerships</h3>
+        <ul>
+          <li><a href="#">Restaurant Partners</a></li>
+          <li><a href="#">Delivery Partners</a></li>
+          <li><a href="#">Corporate</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Download App</h3>
+        <ul>
+          <li><a href="#">iOS App</a></li>
+          <li><a href="#">Android App</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - CraveKart</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checkout-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .checkout-section {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .checkout-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .order-summary {
+      background: var(--accent-color);
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .summary-row.total {
+      border-top: 2px solid var(--border-color);
+      padding-top: 10px;
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--primary-color);
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      background: white;
+    }
+
+    .payment-methods {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .payment-option:hover {
+      border-color: var(--primary-color);
+    }
+
+    .payment-option input[type="radio"]:checked + label {
+      font-weight: 700;
+    }
+
+    .payment-option.selected {
+      border-color: var(--primary-color);
+      background: rgba(239, 79, 95, 0.05);
+    }
+
+    .place-order-btn {
+      width: 100%;
+      background: var(--primary-color);
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 20px;
+    }
+
+    .place-order-btn:hover {
+      background: #d73e51;
+      transform: scale(1.02);
+    }
+
+    .place-order-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .restaurant-info {
+      background: var(--accent-color);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .order-items {
+      margin-bottom: 20px;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 768px) {
+      .checkout-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <nav>
+      <a href="index.html" class="logo">🍔 CraveKart</a>
+      <div style="flex: 1;"></div>
+      <div class="nav-actions">
+        <button class="nav-btn" onclick="window.history.back()">← Back</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Checkout Container -->
+  <div class="checkout-container">
+    <!-- Left Column: Delivery & Payment -->
+    <div>
+      <!-- Delivery Address -->
+      <div class="checkout-section">
+        <h2>📍 Delivery Address</h2>
+        
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="deliveryName" value="" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="deliveryPhone" placeholder="+91 XXXXXXXXXX">
+        </div>
+
+        <div class="form-group">
+          <label>Street Address</label>
+          <input type="text" id="deliveryStreet" placeholder="House No., Building, Street">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label>City</label>
+            <input type="text" id="deliveryCity" placeholder="City">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label>Pincode</label>
+            <input type="text" id="deliveryPincode" placeholder="123456">
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Method -->
+      <div class="checkout-section">
+        <h2>💳 Payment Method</h2>
+        
+        <div class="payment-methods">
+          <div class="payment-option selected" onclick="selectPayment(this)">
+            <input type="radio" id="credit_card" name="payment" value="card" checked>
+            <label for="credit_card" style="flex: 1; margin: 0; cursor: pointer;">💳 Credit/Debit Card</label>
+          </div>
+          <div class="payment-option" onclick="selectPayment(this)">
+            <input type="radio" id="upi" name="payment" value="upi">
+            <label for="upi" style="flex: 1; margin: 0; cursor: pointer;">📱 UPI</label>
+          </div>
+          <div class="payment-option" onclick="selectPayment(this)">
+            <input type="radio" id="wallet" name="payment" value="wallet">
+            <label for="wallet" style="flex: 1; margin: 0; cursor: pointer;">👛 Wallet</label>
+          </div>
+          <div class="payment-option" onclick="selectPayment(this)">
+            <input type="radio" id="cash" name="payment" value="cash">
+            <label for="cash" style="flex: 1; margin: 0; cursor: pointer;">💰 Cash on Delivery</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Instructions -->
+      <div class="checkout-section">
+        <h2>📝 Special Instructions</h2>
+        <textarea id="specialInstructions" placeholder="Add any special requests for the restaurant..." style="height: 100px;"></textarea>
+      </div>
+    </div>
+
+    <!-- Right Column: Order Summary -->
+    <div>
+      <div class="checkout-section">
+        <h2>📦 Order Summary</h2>
+
+        <!-- Restaurant Info -->
+        <div class="restaurant-info">
+          <h4 id="restaurantName" style="margin-bottom: 5px;">Restaurant Name</h4>
+          <small style="color: #666;">Delivery in <span id="deliveryTime">30</span> mins</small>
+        </div>
+
+        <!-- Order Items -->
+        <div class="order-items" id="orderItems">
+          <!-- Items will be populated here -->
+        </div>
+
+        <!-- Order Total -->
+        <div class="order-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>₹<span id="subtotal">0</span></span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span>₹<span id="deliveryFee">30</span></span>
+          </div>
+          <div class="summary-row">
+            <span>Taxes & Charges</span>
+            <span>₹<span id="taxes">0</span></span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>₹<span id="finalTotal">0</span></span>
+          </div>
+        </div>
+
+        <!-- Discount Code -->
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+          <input type="text" id="couponCode" placeholder="Enter coupon code" style="flex: 1;">
+          <button onclick="applyCoupon()" style="background: var(--primary-color); color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; white-space: nowrap;">Apply</button>
+        </div>
+
+        <!-- Place Order Button -->
+        <button class="place-order-btn" onclick="placeOrder()" id="placeOrderBtn">Place Order</button>
+      </div>
+
+      <!-- Promo Code Info -->
+      <div class="checkout-section">
+        <h3 style="font-size: 14px; margin-bottom: 10px;">💡 Available Promos</h3>
+        <small style="color: #666;">
+          • FIRST50: Get 50% off on your first order<br>
+          • SAVE10: Get ₹10 off on orders above ₹100<br>
+          • FREEDELIVER: Free delivery on orders above ₹250
+        </small>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5000/api";
+    const SOCKET_URL = "http://localhost:5000";
+    let cart = [];
+    let restaurant = null;
+    let selectedPayment = 'card';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCheckoutData();
+      loadUserData();
+      calculateTotal();
+    });
+
+    function loadCheckoutData() {
+      const cartData = localStorage.getItem('checkoutCart');
+      const restaurantData = localStorage.getItem('checkoutRestaurant');
+
+      if (!cartData || !restaurantData) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      cart = JSON.parse(cartData);
+      restaurant = JSON.parse(restaurantData);
+
+      displayRestaurantInfo();
+      displayOrderItems();
+    }
+
+    function displayRestaurantInfo() {
+      document.getElementById('restaurantName').textContent = restaurant.name;
+      document.getElementById('deliveryTime').textContent = restaurant.deliveryTime || 30;
+      document.getElementById('deliveryFee').textContent = restaurant.deliveryFee || 30;
+    }
+
+    function displayOrderItems() {
+      const itemsContainer = document.getElementById('orderItems');
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="order-item">
+          <span>${item.name} × ${item.quantity}</span>
+          <strong>₹${item.price * item.quantity}</strong>
+        </div>
+      `).join('');
+    }
+
+    function loadUserData() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (!user) return;
+
+      document.getElementById('deliveryName').value = user.name || '';
+      document.getElementById('deliveryPhone').value = user.phone || '';
+    }
+
+    function calculateTotal() {
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const deliveryFee = restaurant.deliveryFee || 30;
+      const taxes = Math.round(subtotal * 0.05);
+      const finalTotal = subtotal + deliveryFee + taxes;
+
+      document.getElementById('subtotal').textContent = subtotal;
+      document.getElementById('deliveryFee').textContent = deliveryFee;
+      document.getElementById('taxes').textContent = taxes;
+      document.getElementById('finalTotal').textContent = finalTotal;
+    }
+
+    function selectPayment(element) {
+      document.querySelectorAll('.payment-option').forEach(el => {
+        el.classList.remove('selected');
+      });
+      element.classList.add('selected');
+      const radio = element.querySelector('input[type="radio"]');
+      radio.checked = true;
+      selectedPayment = radio.value;
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponCode').value;
+      let discount = 0;
+
+      if (code === 'FIRST50') discount = 0.5;
+      else if (code === 'SAVE10') discount = 10;
+      else if (code === 'FREEDELIVER') {
+        document.getElementById('deliveryFee').textContent = 0;
+      }
+
+      if (discount > 0) {
+        showNotification('Coupon applied successfully!', 'success');
+        calculateTotal();
+      } else if (code !== '') {
+        showNotification('Invalid coupon code', 'error');
+      }
+    }
+
+    async function placeOrder() {
+      const name = document.getElementById('deliveryName').value.trim();
+      const phone = document.getElementById('deliveryPhone').value.trim();
+      const street = document.getElementById('deliveryStreet').value.trim();
+      const city = document.getElementById('deliveryCity').value.trim();
+      const pincode = document.getElementById('deliveryPincode').value.trim();
+      const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+      if (!name || !phone || !street || !city || !pincode) {
+        showNotification('Please fill all delivery details', 'error');
+        return;
+      }
+
+      if (!user || !(user._id || user.id)) {
+        showNotification('Please login again to place your order', 'error');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const btn = document.getElementById('placeOrderBtn');
+      btn.disabled = true;
+      btn.textContent = 'Placing Order...';
+
+      try {
+        const subtotal = parseInt(document.getElementById('subtotal').textContent, 10);
+        const deliveryFee = parseInt(document.getElementById('deliveryFee').textContent, 10);
+        const finalTotal = parseInt(document.getElementById('finalTotal').textContent, 10);
+        const discount = Math.max(0, subtotal + deliveryFee + parseInt(document.getElementById('taxes').textContent, 10) - finalTotal);
+        const payload = {
+          user: user._id || user.id,
+          restaurant: restaurant._id || restaurant.id,
+          items: cart.map(item => ({
+            menuItem: item._id,
+            quantity: item.quantity,
+            price: item.price
+          })),
+          totalAmount: subtotal,
+          deliveryFee,
+          discount,
+          finalAmount: finalTotal,
+          paymentMethod: selectedPayment,
+          paymentStatus: selectedPayment === 'cash' ? 'pending' : 'completed',
+          deliveryAddress: {
+            street,
+            city,
+            pincode,
+            phone
+          },
+          specialInstructions: document.getElementById('specialInstructions').value.trim(),
+          deliveryPartner: {
+            name: 'CraveKart Rider',
+            phone: '+91 9876543210'
+          }
+        };
+
+        const response = await fetch(`${API_BASE_URL}/orders/create`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const order = await response.json();
+
+        if (!response.ok) {
+          throw new Error(order.message || 'Failed to place order');
+        }
+
+        localStorage.setItem('lastPlacedOrder', JSON.stringify(order));
+        showOrderSuccess(order.orderId, order.finalAmount || finalTotal);
+
+        localStorage.removeItem('checkoutCart');
+        localStorage.removeItem('checkoutRestaurant');
+        localStorage.removeItem('cart');
+        cart = [];
+      } catch (error) {
+        console.error('Order error:', error);
+        showNotification(error.message || 'Failed to place order', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Place Order';
+      }
+    }
+
+    function showOrderSuccess(orderId, amount) {
+      const modal = document.createElement('div');
+      modal.className = 'modal show';
+      modal.innerHTML = `
+        <div class="modal-content" style="text-align: center;">
+          <h2 style="color: var(--success-color); font-size: 28px; margin-bottom: 20px;">✓ Order Placed Successfully</h2>
+          <p style="font-size: 18px; margin-bottom: 10px;">Order ID: <strong>${orderId}</strong></p>
+          <p style="font-size: 16px; margin-bottom: 10px;">Amount: <strong>₹${amount}</strong></p>
+          <p style="color: #666; margin-bottom: 25px;">Your food will be delivered soon. Track your order in real-time.</p>
+          <button class="btn-primary" onclick="window.location.href='track.html?orderId=${orderId}'">Track Order</button>
+          <button class="btn-primary" style="background: #666; margin-top: 10px;" onclick="window.location.href='index.html'">Home</button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function showNotification(msg, type) {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.textContent = msg;
+      document.body.appendChild(notification);
+      setTimeout(() => notification.remove(), 2000);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - CraveKart</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+      background:
+        linear-gradient(135deg, rgba(255, 123, 84, 0.92), rgba(255, 201, 71, 0.85), rgba(255, 77, 109, 0.88)),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25), transparent 28%),
+        radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.18), transparent 24%),
+        radial-gradient(circle at 30% 78%, rgba(255, 214, 102, 0.24), transparent 32%),
+        radial-gradient(circle at 82% 82%, rgba(255, 255, 255, 0.12), transparent 22%);
+      pointer-events: none;
+    }
+
+    .auth-container {
+      display: flex;
+      width: 100%;
+      max-width: 1040px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(67, 22, 4, 0.35);
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-left {
+      flex: 1;
+      min-width: 320px;
+      background:
+        linear-gradient(180deg, rgba(100, 30, 7, 0.12), rgba(100, 30, 7, 0.4)),
+        url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: white;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .auth-left h2 {
+      font-size: 42px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .auth-left p {
+      font-size: 16px;
+      opacity: 0.96;
+      margin-bottom: 26px;
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    .feature-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      width: 100%;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .feature-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+
+    .feature-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .auth-right {
+      flex: 1;
+      min-width: 320px;
+      padding: 60px 40px;
+    }
+
+    .auth-header {
+      margin-bottom: 34px;
+    }
+
+    .auth-header h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      color: #2b160d;
+    }
+
+    .auth-header p {
+      color: #5c5049;
+      font-size: 14px;
+    }
+
+    .role-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .role-option {
+      padding: 15px;
+      border: 2px solid #f0dfd2;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s;
+      background: white;
+    }
+
+    .role-option:hover,
+    .role-option.selected {
+      border-color: #ff6b35;
+      background: #fff1e8;
+      transform: translateY(-2px);
+    }
+
+    .role-option input[type="radio"] {
+      display: none;
+    }
+
+    .role-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+      transition: all 0.3s;
+    }
+
+    .role-option.selected .role-icon,
+    .role-option.selected .role-label {
+      color: #ff6b35;
+    }
+
+    .role-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid #ecd8ca;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #ff6b35;
+      box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.14);
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #ff6b35 0%, #ff9f1c 55%, #ff4d6d 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+
+    .auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(255, 107, 53, 0.34);
+    }
+
+    .auth-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .error-message {
+      background: #ffebee;
+      color: #c62828;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+      font-size: 13px;
+      border-left: 4px solid #c62828;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .auth-footer a {
+      color: #ff6b35;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      color: #ff6b35;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .auth-container {
+        flex-direction: column;
+      }
+
+      .auth-left,
+      .auth-right {
+        padding: 36px 24px;
+      }
+
+      .role-selector {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-left h2 {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-left">
+      <div>
+        <h2>Welcome to CraveKart</h2>
+        <p>Step into a vibrant food world with gourmet burgers, biryani bowls, artisan pizza, desserts, and cafe favorites glowing across the experience.</p>
+
+        <div class="feature-box">
+          <div class="feature-row">
+            <span class="feature-icon">🍔</span>
+            <div><strong>Customers</strong><br>Order trending dishes in minutes.</div>
+          </div>
+          <div class="feature-row">
+            <span class="feature-icon">🍽️</span>
+            <div><strong>Restaurants</strong><br>Manage menu, orders, and live updates.</div>
+          </div>
+          <div class="feature-row">
+            <span class="feature-icon">📈</span>
+            <div><strong>Admin</strong><br>Monitor platform performance from one place.</div>
+          </div>
+        </div>
+
+        <div class="feature-box">
+          <p style="margin: 0; font-size: 13px; line-height: 1.8;">
+            Demo access:<br>
+            <strong>Admin</strong> admin@cravekart.com / admin123<br>
+            <strong>Restaurant</strong> restaurant1@cravekart.com / rest123
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="auth-header">
+        <h1>Sign In</h1>
+        <p>Login to your CraveKart account</p>
+      </div>
+
+      <div class="error-message" id="errorMessage"></div>
+
+      <div style="margin-bottom: 30px;">
+        <label style="display: block; margin-bottom: 15px; font-weight: 600; color: #333;">I am a:</label>
+        <div class="role-selector">
+          <div class="role-option selected" onclick="selectRole('USER', this)">
+            <input type="radio" id="role-user" name="role" value="USER" checked>
+            <div class="role-icon">👤</div>
+            <label for="role-user" class="role-label">Customer</label>
+          </div>
+
+          <div class="role-option" onclick="selectRole('RESTAURANT', this)">
+            <input type="radio" id="role-restaurant" name="role" value="RESTAURANT">
+            <div class="role-icon">🍽️</div>
+            <label for="role-restaurant" class="role-label">Restaurant</label>
+          </div>
+
+          <div class="role-option" onclick="selectRole('ADMIN', this)">
+            <input type="radio" id="role-admin" name="role" value="ADMIN">
+            <div class="role-icon">🛠️</div>
+            <label for="role-admin" class="role-label">Admin</label>
+          </div>
+        </div>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="auth-btn">Sign In</button>
+        <div class="loading" id="loading">Signing in...</div>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="register.html">Create one</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5000/api";
+
+    function selectRole(role, element) {
+      document.getElementById(`role-${role.toLowerCase()}`).checked = true;
+      document.querySelectorAll('.role-option').forEach(option => {
+        option.classList.remove('selected');
+      });
+      element.classList.add('selected');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', handleLogin);
+
+    async function handleLogin(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const role = document.querySelector('input[name="role"]:checked').value;
+
+      if (!email || !password) {
+        showError('Please fill in all fields');
+        return;
+      }
+
+      const loadingDiv = document.getElementById('loading');
+      const btn = document.querySelector('.auth-btn');
+
+      loadingDiv.style.display = 'block';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, role })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          showError(data.message || 'Login failed');
+          loadingDiv.style.display = 'none';
+          btn.disabled = false;
+          return;
+        }
+
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+
+        const authenticatedRole = data.user?.role || role;
+        if (authenticatedRole === 'ADMIN') {
+          window.location.href = 'admin-dashboard.html';
+        } else if (authenticatedRole === 'RESTAURANT') {
+          window.location.href = 'restaurant-dashboard.html';
+        } else {
+          window.location.href = 'index.html';
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        showError('Connection error. Please try again.');
+        loadingDiv.style.display = 'none';
+        btn.disabled = false;
+      }
+    }
+
+    function showError(message) {
+      const errorDiv = document.getElementById('errorMessage');
+      errorDiv.textContent = message;
+      errorDiv.classList.add('show');
+      setTimeout(() => errorDiv.classList.remove('show'), 4000);
+    }
+
+    window.addEventListener('load', () => {
+      const token = localStorage.getItem('token');
+      const user = localStorage.getItem('user');
+
+      if (token && user) {
+        const userData = JSON.parse(user);
+        if (userData.role === 'ADMIN') {
+          window.location.href = 'admin-dashboard.html';
+        } else if (userData.role === 'RESTAURANT') {
+          window.location.href = 'restaurant-dashboard.html';
+        } else {
+          window.location.href = 'index.html';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant - CraveKart</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .restaurant-detail-hero {
+      background:
+        linear-gradient(120deg, rgba(86, 24, 10, 0.82), rgba(255, 107, 53, 0.7), rgba(255, 183, 3, 0.62)),
+        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      color: white;
+      padding: 72px 20px 82px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .restaurant-detail-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.2), transparent 18%),
+        radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.14), transparent 16%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.28));
+    }
+
+    .restaurant-detail-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 30px;
+      align-items: end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .restaurant-detail-image {
+      width: 220px;
+      height: 220px;
+      border-radius: 22px;
+      object-fit: cover;
+      box-shadow: 0 24px 48px rgba(33, 10, 2, 0.24);
+      border: 4px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .restaurant-detail-info {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 24px 28px;
+      max-width: 560px;
+    }
+
+    .restaurant-detail-info h1 {
+      font-size: 42px;
+      margin-bottom: 12px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffe29a 0%, #ffffff 34%, #ffd166 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .restaurant-detail-info p {
+      margin: 8px 0;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .menu-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 34px 20px 48px;
+      position: relative;
+    }
+
+    .menu-section::before {
+      content: '';
+      display: block;
+      height: 190px;
+      margin-bottom: 28px;
+      border-radius: 28px;
+      background:
+        linear-gradient(90deg, rgba(39, 14, 7, 0.44), rgba(39, 14, 7, 0.08)),
+        url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      box-shadow: 0 22px 40px rgba(88, 33, 4, 0.12);
+    }
+
+    .category-section {
+      margin-bottom: 40px;
+    }
+
+    .category-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(239, 79, 95, 0.32);
+      color: #8c2f17;
+      letter-spacing: 0.01em;
+    }
+
+    .menu-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-item-card {
+      border: 1px solid rgba(239, 79, 95, 0.14);
+      border-radius: 18px;
+      padding: 15px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 18px 32px rgba(88, 33, 4, 0.08);
+    }
+
+    .menu-item-card:hover {
+      box-shadow: 0 20px 36px rgba(0, 0, 0, 0.14);
+      transform: translateY(-6px);
+    }
+
+    .menu-item-image {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .menu-item-name {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .menu-item-desc {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .menu-item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .menu-item-price {
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--primary-color);
+    }
+
+    .menu-item-tag {
+      min-width: 70px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(46, 125, 50, 0.12);
+      color: #2b7d32;
+      border: 1px solid rgba(43, 125, 50, 0.18);
+    }
+
+    .menu-item-tag.non-veg {
+      background: rgba(183, 28, 28, 0.1);
+      color: #b71c1c;
+      border-color: rgba(183, 28, 28, 0.18);
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, #ef4f5f, #ff7a59);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .add-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(239, 79, 95, 0.24);
+    }
+
+    .menu-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .menu-item-actions .add-btn {
+      flex: 1;
+      margin: 0;
+    }
+
+    .menu-item-favorite-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid rgba(239, 79, 95, 0.18);
+      background: rgba(255, 245, 240, 0.96);
+      color: #8f7f78;
+      cursor: pointer;
+      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+
+    .menu-item-favorite-btn:hover {
+      transform: translateY(-1px) scale(1.04);
+      color: #ef4f5f;
+      box-shadow: 0 12px 20px rgba(239, 79, 95, 0.18);
+    }
+
+    .menu-item-favorite-btn.active {
+      background: linear-gradient(135deg, #ef4f5f, #ff7a59);
+      color: white;
+      border-color: transparent;
+    }
+
+    .cart-sticky {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #ef4f5f, #ff7a59);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+      transition: all 0.3s;
+    }
+
+    .cart-sticky:hover {
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 768px) {
+      .restaurant-detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .restaurant-detail-image {
+        width: 100%;
+        max-width: 280px;
+        height: 220px;
+      }
+
+      .restaurant-detail-info {
+        width: 100%;
+      }
+
+      .restaurant-detail-info h1 {
+        font-size: 34px;
+      }
+
+      .menu-section::before {
+        height: 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">CraveKart</a>
+      <div style="flex: 1;"></div>
+      <div class="nav-actions">
+        <div class="cart-icon-wrapper">
+          <button class="nav-btn" id="cartBtn">Cart</button>
+          <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+        </div>
+        <button class="nav-btn" id="profileBtn">Account</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="restaurant-detail-hero" id="restaurantHero">
+    <div class="restaurant-detail-header">
+      <img id="restaurantImage" src="" alt="Restaurant" class="restaurant-detail-image">
+      <div class="restaurant-detail-info">
+        <h1 id="restaurantName"></h1>
+        <p>Rating: <span id="restaurantRating"></span></p>
+        <p>Delivery: <span id="restaurantDelivery"></span> min</p>
+        <p>Fee: Rs.<span id="restaurantFee"></span></p>
+        <p id="restaurantCuisines"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-section" id="menuSection">
+    <div class="loading">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <div class="cart-sticky" id="cartSticky" style="display: none;">
+    <span id="cartTotal">View Cart</span>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About CraveKart</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script>
+    const API_BASE_URL = "http://localhost:5000/api";
+    let cart = [];
+    let currentRestaurant = null;
+    let menuItems = [];
+    let favoriteMenuItems = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFavoriteMenuItems();
+      loadSelectedRestaurant();
+      loadCart();
+      setupEventListeners();
+    });
+
+    function setupEventListeners() {
+      document.getElementById('cartBtn').addEventListener('click', viewCart);
+      document.getElementById('profileBtn').addEventListener('click', viewProfile);
+      document.getElementById('cartSticky').addEventListener('click', viewCart);
+    }
+
+    async function loadSelectedRestaurant() {
+      const stored = localStorage.getItem('selectedRestaurant');
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = urlParams.get('id');
+
+      if (id) {
+        try {
+          const res = await fetch(`${API_BASE_URL}/restaurants/${id}`);
+          if (res.ok) {
+            currentRestaurant = await res.json();
+            displayRestaurantHeader();
+            loadMenuItems();
+            return;
+          }
+        } catch (err) {
+          console.warn('Could not fetch restaurant by id', err);
+        }
+      }
+
+      if (!stored) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      currentRestaurant = JSON.parse(stored);
+      displayRestaurantHeader();
+      loadMenuItems();
+    }
+
+    function displayRestaurantHeader() {
+      document.getElementById('restaurantName').textContent = currentRestaurant.name;
+      document.getElementById('restaurantImage').src = currentRestaurant.image || 'https://via.placeholder.com/200';
+      document.getElementById('restaurantRating').textContent = currentRestaurant.rating || 4.5;
+      document.getElementById('restaurantDelivery').textContent = currentRestaurant.deliveryTime || 30;
+      document.getElementById('restaurantFee').textContent = currentRestaurant.deliveryFee || 30;
+      document.getElementById('restaurantCuisines').textContent =
+        currentRestaurant.cuisines?.join(', ') || 'Multiple Cuisines';
+    }
+
+    async function loadMenuItems() {
+      try {
+        const restaurantId = currentRestaurant._id || currentRestaurant.id;
+        const response = await fetch(`${API_BASE_URL}/menu/restaurant/${restaurantId}`);
+        menuItems = await response.json();
+        displayMenuItems();
+      } catch (error) {
+        console.error('Error loading menu:', error);
+        loadDemoMenu();
+      }
+    }
+
+    function loadDemoMenu() {
+      menuItems = [
+        {
+          _id: '1',
+          name: 'Margherita Pizza',
+          description: 'Fresh mozzarella, basil, tomato',
+          price: 300,
+          category: 'Pizza',
+          isVeg: true,
+          rating: 4.5,
+          image: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          _id: '2',
+          name: 'Pepperoni Pizza',
+          description: 'With pepperoni and cheese',
+          price: 350,
+          category: 'Pizza',
+          isVeg: false,
+          rating: 4.6,
+          image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          _id: '3',
+          name: 'Garlic Bread',
+          description: 'Crispy bread with garlic butter',
+          price: 120,
+          category: 'Appetizers',
+          isVeg: true,
+          rating: 4.3,
+          image: 'https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          _id: '4',
+          name: 'Coca Cola',
+          description: '250ml chilled bottle',
+          price: 50,
+          category: 'Beverages',
+          isVeg: true,
+          rating: 4.0,
+          image: 'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=800&q=80'
+        }
+      ];
+      displayMenuItems();
+    }
+
+    function displayMenuItems() {
+      const menuSection = document.getElementById('menuSection');
+      const categories = [...new Set(menuItems.map(item => item.category))];
+
+      menuSection.innerHTML = categories.map(category => {
+        const items = menuItems.filter(item => item.category === category);
+        return `
+          <div class="category-section">
+            <h2 class="category-title">${category}</h2>
+            <div class="menu-items-grid">
+              ${items.map(item => `
+                <div class="menu-item-card">
+                  <img src="${item.image}" alt="${item.name}" class="menu-item-image">
+                  <div class="menu-item-meta">
+                    <span class="menu-item-name">${item.name}</span>
+                    <span class="menu-item-tag ${item.isVeg ? '' : 'non-veg'}">${item.isVeg ? 'Veg' : 'Non-Veg'}</span>
+                  </div>
+                  <p class="menu-item-desc">${item.description}</p>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <span class="menu-item-price">Rs.${item.price}</span>
+                    <span>Rating ${item.rating}</span>
+                  </div>
+                  <div class="menu-item-actions">
+                    <button class="add-btn" onclick="addToCart({_id: '${item._id}', name: '${item.name}', price: ${item.price}})">
+                      Add to Cart
+                    </button>
+                    <button class="menu-item-favorite-btn ${isFavoriteItem(item._id) ? 'active' : ''}" onclick="toggleFavoriteItem(event, '${item._id}')" title="Add to favorites">
+                      ${isFavoriteItem(item._id) ? '♥' : '♡'}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(item) {
+      const existing = cart.find(existingItem => existingItem._id === item._id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+
+      saveCart();
+      updateCartUI();
+      showNotification(`${item.name} added to cart`, 'success');
+    }
+
+    function isFavoriteItem(itemId) {
+      return favoriteMenuItems.some(item => item._id === itemId);
+    }
+
+    function toggleFavoriteItem(event, itemId) {
+      event.stopPropagation();
+
+      const item = menuItems.find(menuItem => menuItem._id === itemId);
+      if (!item) {
+        return;
+      }
+
+      const existingIndex = favoriteMenuItems.findIndex(menuItem => menuItem._id === itemId);
+      if (existingIndex >= 0) {
+        favoriteMenuItems.splice(existingIndex, 1);
+        showNotification(`${item.name} removed from favorites`, 'info');
+      } else {
+        favoriteMenuItems.push({
+          _id: item._id,
+          name: item.name,
+          price: item.price,
+          image: item.image,
+          category: item.category,
+          restaurantId: currentRestaurant._id || currentRestaurant.id,
+          restaurantName: currentRestaurant.name
+        });
+        showNotification(`${item.name} added to favorites`, 'success');
+      }
+
+      saveFavoriteMenuItems();
+      displayMenuItems();
+    }
+
+    function updateCartUI() {
+      const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const cartBadge = document.getElementById('cartBadge');
+      const cartSticky = document.getElementById('cartSticky');
+
+      if (total > 0) {
+        cartBadge.textContent = total;
+        cartBadge.style.display = 'flex';
+        document.getElementById('cartTotal').textContent = `View Cart (${total} items)`;
+        cartSticky.style.display = 'block';
+      } else {
+        cartBadge.style.display = 'none';
+        cartSticky.style.display = 'none';
+      }
+    }
+
+    function viewCart() {
+      if (cart.length === 0) {
+        showNotification('Cart is empty', 'info');
+        return;
+      }
+
+      let html = '<h3>Your Cart</h3>';
+      let total = 0;
+
+      html += '<div style="margin-bottom: 20px;">';
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        html += `
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-color); align-items: center;">
+            <span>${item.name} x ${item.quantity}</span>
+            <span>Rs.${itemTotal}</span>
+            <button onclick="removeFromCart(${index})" style="background: #ef4f5f; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">Remove</button>
+          </div>
+        `;
+      });
+      html += '</div>';
+      html += `<h4>Total: Rs.${total}</h4>`;
+      html += '<button class="btn-primary" onclick="checkout()">Checkout</button>';
+
+      const modal = document.createElement('div');
+      modal.className = 'modal show';
+      modal.innerHTML = `
+        <div class="modal-content" style="width: 90%; max-width: 500px;">
+          <div class="modal-header">
+            <span>Shopping Cart</span>
+            <button class="close-btn" onclick="this.parentElement.parentElement.parentElement.remove()">&times;</button>
+          </div>
+          ${html}
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCartUI();
+      document.querySelectorAll('.modal').forEach(modal => modal.remove());
+      viewCart();
+    }
+
+    function checkout() {
+      localStorage.setItem('checkoutCart', JSON.stringify(cart));
+      localStorage.setItem('checkoutRestaurant', JSON.stringify(currentRestaurant));
+      window.location.href = 'cart.html';
+    }
+
+    function viewProfile() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (!user) {
+        showNotification('Please login', 'info');
+        return;
+      }
+
+      const modal = document.createElement('div');
+      modal.className = 'modal show';
+      modal.innerHTML = `
+        <div class="modal-content">
+          <div class="modal-header">
+            <span>Profile</span>
+            <button class="close-btn" onclick="this.parentElement.parentElement.parentElement.remove()">&times;</button>
+          </div>
+          <p><strong>Name:</strong> ${user.name}</p>
+          <p><strong>Email:</strong> ${user.email}</p>
+          <button class="btn-primary" onclick="logout()">Logout</button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function logout() {
+      localStorage.removeItem('user');
+      location.reload();
+    }
+
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function saveFavoriteMenuItems() {
+      localStorage.setItem('favoriteMenuItems', JSON.stringify(favoriteMenuItems));
+    }
+
+    function loadCart() {
+      const stored = localStorage.getItem('cart');
+      if (stored) {
+        cart = JSON.parse(stored);
+        updateCartUI();
+      }
+    }
+
+    function loadFavoriteMenuItems() {
+      const storedFavorites = localStorage.getItem('favoriteMenuItems');
+      if (storedFavorites) {
+        favoriteMenuItems = JSON.parse(storedFavorites);
+      }
+    }
+
+    function showNotification(msg, type) {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.textContent = msg;
+      document.body.appendChild(notification);
+      setTimeout(() => notification.remove(), 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food POS Menu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6f8;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #ffffff;
+      border-right: 1px solid #ddd;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+      color: #ff6a00;
+    }
+
+    .sidebar a {
+      display: block;
+      text-decoration: none;
+      color: #333;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .sidebar a.active,
+    .sidebar a:hover {
+      background: #ffefe2;
+      color: #ff6a00;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .menu-section {
+      flex: 2;
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .menu-header input {
+      padding: 10px;
+      width: 240px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+
+    .categories button {
+      padding: 8px 14px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #eee;
+      cursor: pointer;
+    }
+
+    .categories button.active {
+      background: #ff6a00;
+      color: white;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .card h4 {
+      margin: 8px 0 4px;
+    }
+
+    .price {
+      color: #ff6a00;
+      font-weight: bold;
+    }
+
+    .cart {
+      flex: 1;
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      min-width: 280px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .cart h3 {
+      margin-bottom: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .total {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .cart button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .pay {
+      background: #ff6a00;
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .main {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>FoodPOS</h2>
+      <a href="#" class="active">POS</a>
+      <a href="#">Orders</a>
+      <a href="#">Customers</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </div>
+
+    <div class="main">
+      <div class="menu-section">
+        <div class="menu-header">
+          <input type="text" placeholder="Search food...">
+          <div class="categories">
+            <button class="active">All</button>
+            <button>Pizza</button>
+            <button>Burger</button>
+            <button>Drinks</button>
+          </div>
+        </div>
+
+        <div class="menu-grid">
+          <div class="card" onclick="addItem('Burger', 120)">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Burger">
+            <h4>Burger</h4>
+            <div class="price">Rs.120</div>
+          </div>
+
+          <div class="card" onclick="addItem('Pizza', 250)">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Pizza">
+            <h4>Pizza</h4>
+            <div class="price">Rs.250</div>
+          </div>
+
+          <div class="card" onclick="addItem('Biryani', 180)">
+            <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=600&q=80" alt="Biryani">
+            <h4>Biryani</h4>
+            <div class="price">Rs.180</div>
+          </div>
+
+          <div class="card" onclick="addItem('French Fries', 90)">
+            <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=600&q=80" alt="French Fries">
+            <h4>French Fries</h4>
+            <div class="price">Rs.90</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart">
+        <h3>Order</h3>
+        <div id="cartItems"></div>
+        <div class="total">Total: Rs.<span id="total">0</span></div>
+        <button class="pay">Bill and Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let total = 0;
+
+    function addItem(name, price) {
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `<span>${name}</span><span>Rs.${price}</span>`;
+      document.getElementById("cartItems").appendChild(div);
+
+      total += price;
+      document.getElementById("total").innerText = total;
+    }
+  </script>
+</body>
+</html>
