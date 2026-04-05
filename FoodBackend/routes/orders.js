@@ -19,19 +19,6 @@ router.post('/create', async (req, res) => {
   }
 });
 
-// Get order by ID
-router.get('/:orderId', async (req, res) => {
-  try {
-    const order = await Order.findOne({ orderId: req.params.orderId })
-      .populate('restaurant')
-      .populate('items.menuItem');
-    if (!order) return res.status(404).json({ message: 'Order not found' });
-    res.json(order);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
 // Get user orders
 router.get('/user/:userId', async (req, res) => {
   try {
@@ -48,9 +35,24 @@ router.get('/user/:userId', async (req, res) => {
 router.get('/restaurant/:restaurantId', async (req, res) => {
   try {
     const orders = await Order.find({ restaurant: req.params.restaurantId })
+      .populate('user', 'name email')
       .populate('items.menuItem')
       .sort({ createdAt: -1 });
     res.json(orders);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Get order by ID
+router.get('/:orderId', async (req, res) => {
+  try {
+    const order = await Order.findOne({ orderId: req.params.orderId })
+      .populate('restaurant')
+      .populate('user', 'name email')
+      .populate('items.menuItem');
+    if (!order) return res.status(404).json({ message: 'Order not found' });
+    res.json(order);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

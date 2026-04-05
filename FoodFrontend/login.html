@@ -15,8 +15,8 @@
     body {
       font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
       background:
-        linear-gradient(135deg, rgba(255, 123, 84, 0.92), rgba(255, 201, 71, 0.85), rgba(255, 77, 109, 0.88)),
-        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        linear-gradient(135deg, rgba(115, 55, 33, 0.32), rgba(214, 158, 46, 0.24), rgba(247, 241, 232, 0.22)),
+        url('https://tse3.mm.bing.net/th/id/OIP.FmbwTzgKGHKA5u9T4jNpUAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3') center/cover no-repeat;
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -32,7 +32,7 @@
       background:
         radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25), transparent 28%),
         radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.18), transparent 24%),
-        radial-gradient(circle at 30% 78%, rgba(255, 214, 102, 0.24), transparent 32%),
+        radial-gradient(circle at 30% 78%, rgba(255, 255, 255, 0.2), transparent 32%),
         radial-gradient(circle at 82% 82%, rgba(255, 255, 255, 0.12), transparent 22%);
       pointer-events: none;
     }
@@ -45,7 +45,7 @@
       backdrop-filter: blur(18px);
       border-radius: 28px;
       overflow: hidden;
-      box-shadow: 0 28px 80px rgba(67, 22, 4, 0.35);
+      box-shadow: 0 28px 80px rgba(58, 32, 16, 0.3);
       flex-wrap: wrap;
       position: relative;
       z-index: 1;
@@ -55,9 +55,9 @@
       flex: 1;
       min-width: 320px;
       background:
-        linear-gradient(180deg, rgba(100, 30, 7, 0.12), rgba(100, 30, 7, 0.4)),
-        url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-      color: white;
+        linear-gradient(180deg, rgba(58, 74, 44, 0.18), rgba(86, 48, 27, 0.48)),
+        url('https://img.freepik.com/free-vector/minimalist-background-with-leaves_23-2148909131.jpg') center/cover no-repeat;
+      color: rgba(31, 16, 10, 0.92);
       padding: 60px 40px;
       display: flex;
       flex-direction: column;
@@ -86,7 +86,7 @@
       width: 100%;
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.226);
     }
 
     .feature-row {
@@ -145,8 +145,8 @@
 
     .role-option:hover,
     .role-option.selected {
-      border-color: #ff6b35;
-      background: #fff1e8;
+      border-color: #8d5b3a;
+      background: #f8efe4;
       transform: translateY(-2px);
     }
 
@@ -162,7 +162,7 @@
 
     .role-option.selected .role-icon,
     .role-option.selected .role-label {
-      color: #ff6b35;
+      color: #8d5b3a;
     }
 
     .role-label {
@@ -196,14 +196,14 @@
 
     .form-group input:focus {
       outline: none;
-      border-color: #ff6b35;
-      box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.14);
+      border-color: #8d5b3a;
+      box-shadow: 0 0 0 3px rgba(141, 91, 58, 0.18);
     }
 
     .auth-btn {
       width: 100%;
       padding: 14px;
-      background: linear-gradient(135deg, #ff6b35 0%, #ff9f1c 55%, #ff4d6d 100%);
+      background: linear-gradient(135deg, #6d3f24 0%, #b9772b 56%, #58663d 100%);
       color: white;
       border: none;
       border-radius: 10px;
@@ -216,7 +216,7 @@
 
     .auth-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(255, 107, 53, 0.34);
+      box-shadow: 0 12px 24px rgba(88, 102, 61, 0.24);
     }
 
     .auth-btn:disabled {
@@ -247,7 +247,7 @@
     }
 
     .auth-footer a {
-      color: #ff6b35;
+      color: #8d5b3a;
       text-decoration: none;
       font-weight: 700;
     }
@@ -289,15 +289,15 @@
 
         <div class="feature-box">
           <div class="feature-row">
-            <span class="feature-icon">🍔</span>
+            <span class="feature-icon">&#127828;</span>
             <div><strong>Customers</strong><br>Order trending dishes in minutes.</div>
           </div>
           <div class="feature-row">
-            <span class="feature-icon">🍽️</span>
+            <span class="feature-icon">&#127869;&#65039;</span>
             <div><strong>Restaurants</strong><br>Manage menu, orders, and live updates.</div>
           </div>
           <div class="feature-row">
-            <span class="feature-icon">📈</span>
+            <span class="feature-icon">&#128200;</span>
             <div><strong>Admin</strong><br>Monitor platform performance from one place.</div>
           </div>
         </div>
@@ -325,19 +325,19 @@
         <div class="role-selector">
           <div class="role-option selected" onclick="selectRole('USER', this)">
             <input type="radio" id="role-user" name="role" value="USER" checked>
-            <div class="role-icon">👤</div>
+            <div class="role-icon">&#128100;</div>
             <label for="role-user" class="role-label">Customer</label>
           </div>
 
           <div class="role-option" onclick="selectRole('RESTAURANT', this)">
             <input type="radio" id="role-restaurant" name="role" value="RESTAURANT">
-            <div class="role-icon">🍽️</div>
+            <div class="role-icon">&#127869;&#65039;</div>
             <label for="role-restaurant" class="role-label">Restaurant</label>
           </div>
 
           <div class="role-option" onclick="selectRole('ADMIN', this)">
             <input type="radio" id="role-admin" name="role" value="ADMIN">
-            <div class="role-icon">🛠️</div>
+            <div class="role-icon">&#128736;&#65039;</div>
             <label for="role-admin" class="role-label">Admin</label>
           </div>
         </div>
@@ -369,86 +369,86 @@
 
     function selectRole(role, element) {
       document.getElementById(`role-${role.toLowerCase()}`).checked = true;
-      document.querySelectorAll('.role-option').forEach(option => {
-        option.classList.remove('selected');
+      document.querySelectorAll(".role-option").forEach((option) => {
+        option.classList.remove("selected");
       });
-      element.classList.add('selected');
+      element.classList.add("selected");
     }
 
-    document.getElementById('loginForm').addEventListener('submit', handleLogin);
+    document.getElementById("loginForm").addEventListener("submit", handleLogin);
 
     async function handleLogin(e) {
       e.preventDefault();
 
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
       const role = document.querySelector('input[name="role"]:checked').value;
 
       if (!email || !password) {
-        showError('Please fill in all fields');
+        showError("Please fill in all fields");
         return;
       }
 
-      const loadingDiv = document.getElementById('loading');
-      const btn = document.querySelector('.auth-btn');
+      const loadingDiv = document.getElementById("loading");
+      const btn = document.querySelector(".auth-btn");
 
-      loadingDiv.style.display = 'block';
+      loadingDiv.style.display = "block";
       btn.disabled = true;
 
       try {
         const response = await fetch(`${API_BASE_URL}/auth/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password, role })
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-          showError(data.message || 'Login failed');
-          loadingDiv.style.display = 'none';
+          showError(data.message || "Login failed");
+          loadingDiv.style.display = "none";
           btn.disabled = false;
           return;
         }
 
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
 
         const authenticatedRole = data.user?.role || role;
-        if (authenticatedRole === 'ADMIN') {
-          window.location.href = 'admin-dashboard.html';
-        } else if (authenticatedRole === 'RESTAURANT') {
-          window.location.href = 'restaurant-dashboard.html';
+        if (authenticatedRole === "ADMIN") {
+          window.location.href = "admin-dashboard.html";
+        } else if (authenticatedRole === "RESTAURANT") {
+          window.location.href = "restaurant-dashboard.html";
         } else {
-          window.location.href = 'index.html';
+          window.location.href = "index.html";
         }
       } catch (error) {
-        console.error('Login error:', error);
-        showError('Connection error. Please try again.');
-        loadingDiv.style.display = 'none';
+        console.error("Login error:", error);
+        showError("Connection error. Please try again.");
+        loadingDiv.style.display = "none";
         btn.disabled = false;
       }
     }
 
     function showError(message) {
-      const errorDiv = document.getElementById('errorMessage');
+      const errorDiv = document.getElementById("errorMessage");
       errorDiv.textContent = message;
-      errorDiv.classList.add('show');
-      setTimeout(() => errorDiv.classList.remove('show'), 4000);
+      errorDiv.classList.add("show");
+      setTimeout(() => errorDiv.classList.remove("show"), 4000);
     }
 
-    window.addEventListener('load', () => {
-      const token = localStorage.getItem('token');
-      const user = localStorage.getItem('user');
+    window.addEventListener("load", () => {
+      const token = localStorage.getItem("token");
+      const user = localStorage.getItem("user");
 
       if (token && user) {
         const userData = JSON.parse(user);
-        if (userData.role === 'ADMIN') {
-          window.location.href = 'admin-dashboard.html';
-        } else if (userData.role === 'RESTAURANT') {
-          window.location.href = 'restaurant-dashboard.html';
+        if (userData.role === "ADMIN") {
+          window.location.href = "admin-dashboard.html";
+        } else if (userData.role === "RESTAURANT") {
+          window.location.href = "restaurant-dashboard.html";
         } else {
-          window.location.href = 'index.html';
+          window.location.href = "index.html";
         }
       }
     });

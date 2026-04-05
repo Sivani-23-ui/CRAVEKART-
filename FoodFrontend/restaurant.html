@@ -8,10 +8,10 @@
   <style>
     .restaurant-detail-hero {
       background:
-        linear-gradient(120deg, rgba(86, 24, 10, 0.82), rgba(255, 107, 53, 0.7), rgba(255, 183, 3, 0.62)),
-        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+        linear-gradient(120deg, rgba(52, 22, 12, 0.86), rgba(108, 58, 35, 0.76), rgba(86, 98, 59, 0.58)),
+        url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
       color: white;
-      padding: 72px 20px 82px;
+      padding: 88px 20px 96px;
       position: relative;
       overflow: hidden;
     }
@@ -31,7 +31,7 @@
       margin: 0 auto;
       display: flex;
       gap: 30px;
-      align-items: end;
+      align-items: center;
       position: relative;
       z-index: 1;
     }
@@ -46,8 +46,8 @@
     }
 
     .restaurant-detail-info {
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 24px;
       padding: 24px 28px;
@@ -58,17 +58,14 @@
       font-size: 42px;
       margin-bottom: 12px;
       line-height: 1.1;
-      background: linear-gradient(135deg, #ffe29a 0%, #ffffff 34%, #ffd166 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      color: #fff4df;
+      text-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
     }
 
     .restaurant-detail-info p {
       margin: 8px 0;
       font-size: 16px;
-      color: rgba(255, 255, 255, 0.95);
+      color: rgba(255, 248, 240, 0.96);
     }
 
     .menu-section {
@@ -87,7 +84,7 @@
       background:
         linear-gradient(90deg, rgba(39, 14, 7, 0.44), rgba(39, 14, 7, 0.08)),
         url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
-      box-shadow: 0 22px 40px rgba(88, 33, 4, 0.12);
+      box-shadow: 0 22px 40px rgba(88, 33, 4, 0.16);
     }
 
     .category-section {
@@ -100,7 +97,7 @@
       margin-bottom: 18px;
       padding-bottom: 12px;
       border-bottom: 2px solid rgba(239, 79, 95, 0.32);
-      color: #8c2f17;
+      color: #6d3f24;
       letter-spacing: 0.01em;
     }
 
@@ -111,12 +108,12 @@
     }
 
     .menu-item-card {
-      border: 1px solid rgba(239, 79, 95, 0.14);
+      border: 1px solid rgba(141, 91, 58, 0.14);
       border-radius: 18px;
       padding: 15px;
       transition: all 0.3s ease;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
       box-shadow: 0 18px 32px rgba(88, 33, 4, 0.08);
     }
 
@@ -182,7 +179,7 @@
     }
 
     .add-btn {
-      background: linear-gradient(135deg, #ef4f5f, #ff7a59);
+      background: linear-gradient(135deg, #6d3f24, #b9772b);
       color: white;
       border: none;
       padding: 12px;
@@ -195,7 +192,7 @@
 
     .add-btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 12px 24px rgba(239, 79, 95, 0.24);
+      box-shadow: 0 12px 24px rgba(88, 102, 61, 0.22);
     }
 
     .menu-item-actions {
@@ -214,8 +211,8 @@
       width: 46px;
       height: 46px;
       border-radius: 14px;
-      border: 1px solid rgba(239, 79, 95, 0.18);
-      background: rgba(255, 245, 240, 0.96);
+      border: 1px solid rgba(141, 91, 58, 0.16);
+      background: rgba(255, 249, 244, 0.96);
       color: #8f7f78;
       cursor: pointer;
       font-size: 22px;
@@ -228,12 +225,12 @@
 
     .menu-item-favorite-btn:hover {
       transform: translateY(-1px) scale(1.04);
-      color: #ef4f5f;
-      box-shadow: 0 12px 20px rgba(239, 79, 95, 0.18);
+      color: #8d5b3a;
+      box-shadow: 0 12px 20px rgba(141, 91, 58, 0.18);
     }
 
     .menu-item-favorite-btn.active {
-      background: linear-gradient(135deg, #ef4f5f, #ff7a59);
+      background: linear-gradient(135deg, #6d3f24, #58663d);
       color: white;
       border-color: transparent;
     }
@@ -242,7 +239,7 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: linear-gradient(135deg, #ef4f5f, #ff7a59);
+      background: linear-gradient(135deg, #6d3f24, #b9772b);
       color: white;
       padding: 15px 25px;
       border-radius: 50px;
@@ -255,6 +252,96 @@
 
     .cart-sticky:hover {
       transform: scale(1.06);
+    }
+
+    nav {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      background: rgba(255, 248, 242, 0.9);
+      border-bottom: 1px solid rgba(141, 91, 58, 0.1);
+      box-shadow: 0 10px 24px rgba(79, 40, 18, 0.08);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-actions .nav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #3f281d;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .nav-actions .nav-btn:hover {
+      color: #8d5b3a;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .cart-badge {
+      background: linear-gradient(135deg, #6d3f24, #b9772b) !important;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 14px rgba(88, 33, 4, 0.18);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      color: inherit;
+    }
+
+    .logo-icon,
+    .logo-text {
+      background: linear-gradient(135deg, #6d3f24 0%, #b9772b 52%, #58663d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .restaurant-page-title {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .restaurant-detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: rgba(255, 249, 242, 0.95);
+      font-weight: 600;
+    }
+
+    .modal .btn-primary {
+      background: linear-gradient(135deg, #6d3f24, #b9772b) !important;
+      color: white !important;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 10px 20px rgba(88, 33, 4, 0.14);
+    }
+
+    .modal .btn-primary:hover {
+      background: linear-gradient(135deg, #5b331d, #8d5b3a) !important;
     }
 
     @media (max-width: 768px) {
@@ -286,14 +373,20 @@
 <body>
   <header>
     <nav>
-      <a href="index.html" class="logo">CraveKart</a>
-      <div style="flex: 1;"></div>
+      <a href="index.html" class="logo">
+        <span class="logo-icon">&#127828;</span>
+        <span class="logo-text">CraveKart</span>
+      </a>
+      <div class="search-container" style="max-width: 460px;">
+        <input type="text" placeholder="Search for restaurants or cuisines..." readonly>
+      </div>
       <div class="nav-actions">
+        <button class="nav-btn" id="favBtn">&#10084;&#65039; Favorites</button>
         <div class="cart-icon-wrapper">
-          <button class="nav-btn" id="cartBtn">Cart</button>
+          <button class="nav-btn" id="cartBtn">&#128722; Cart</button>
           <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
         </div>
-        <button class="nav-btn" id="profileBtn">Account</button>
+        <button class="nav-btn" id="profileBtn">&#128100; Account</button>
       </div>
     </nav>
   </header>
@@ -301,11 +394,13 @@
   <div class="restaurant-detail-hero" id="restaurantHero">
     <div class="restaurant-detail-header">
       <img id="restaurantImage" src="" alt="Restaurant" class="restaurant-detail-image">
-      <div class="restaurant-detail-info">
+      <div class="restaurant-detail-info restaurant-page-title">
         <h1 id="restaurantName"></h1>
-        <p>Rating: <span id="restaurantRating"></span></p>
-        <p>Delivery: <span id="restaurantDelivery"></span> min</p>
-        <p>Fee: Rs.<span id="restaurantFee"></span></p>
+        <div class="restaurant-detail-meta">
+          <p>Rating: <span id="restaurantRating"></span></p>
+          <p>Delivery: <span id="restaurantDelivery"></span> min</p>
+          <p>Fee: Rs.<span id="restaurantFee"></span></p>
+        </div>
         <p id="restaurantCuisines"></p>
       </div>
     </div>
@@ -346,9 +441,11 @@
     let cart = [];
     let currentRestaurant = null;
     let menuItems = [];
+    let favoriteRestaurants = [];
     let favoriteMenuItems = [];
 
     document.addEventListener('DOMContentLoaded', () => {
+      loadFavoriteRestaurants();
       loadFavoriteMenuItems();
       loadSelectedRestaurant();
       loadCart();
@@ -356,6 +453,7 @@
     });
 
     function setupEventListeners() {
+      document.getElementById('favBtn').addEventListener('click', viewFavorites);
       document.getElementById('cartBtn').addEventListener('click', viewCart);
       document.getElementById('profileBtn').addEventListener('click', viewProfile);
       document.getElementById('cartSticky').addEventListener('click', viewCart);
@@ -392,7 +490,10 @@
 
     function displayRestaurantHeader() {
       document.getElementById('restaurantName').textContent = currentRestaurant.name;
-      document.getElementById('restaurantImage').src = currentRestaurant.image || 'https://via.placeholder.com/200';
+      const restaurantImageEl = document.getElementById('restaurantImage');
+      restaurantImageEl.dataset.fallback = getRestaurantFallbackImage(currentRestaurant);
+      restaurantImageEl.onerror = () => applyImageFallback(restaurantImageEl);
+      restaurantImageEl.src = getRestaurantImage(currentRestaurant);
       document.getElementById('restaurantRating').textContent = currentRestaurant.rating || 4.5;
       document.getElementById('restaurantDelivery').textContent = currentRestaurant.deliveryTime || 30;
       document.getElementById('restaurantFee').textContent = currentRestaurant.deliveryFee || 30;
@@ -470,7 +571,13 @@
             <div class="menu-items-grid">
               ${items.map(item => `
                 <div class="menu-item-card">
-                  <img src="${item.image}" alt="${item.name}" class="menu-item-image">
+                  <img
+                    src="${getMenuItemImage(item)}"
+                    data-fallback="${getMenuItemFallbackImage(item)}"
+                    onerror="applyImageFallback(this)"
+                    alt="${item.name}"
+                    class="menu-item-image"
+                  >
                   <div class="menu-item-meta">
                     <span class="menu-item-name">${item.name}</span>
                     <span class="menu-item-tag ${item.isVeg ? '' : 'non-veg'}">${item.isVeg ? 'Veg' : 'Non-Veg'}</span>
@@ -575,7 +682,7 @@
           <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-color); align-items: center;">
             <span>${item.name} x ${item.quantity}</span>
             <span>Rs.${itemTotal}</span>
-            <button onclick="removeFromCart(${index})" style="background: #ef4f5f; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">Remove</button>
+            <button class="btn-primary" onclick="removeFromCart(${index})" style="width:auto; padding: 8px 14px;">Remove</button>
           </div>
         `;
       });
@@ -611,32 +718,73 @@
       window.location.href = 'cart.html';
     }
 
-    function viewProfile() {
+    async function viewProfile() {
       const user = JSON.parse(localStorage.getItem('user'));
       if (!user) {
         showNotification('Please login', 'info');
         return;
       }
 
-      const modal = document.createElement('div');
-      modal.className = 'modal show';
-      modal.innerHTML = `
-        <div class="modal-content">
-          <div class="modal-header">
-            <span>Profile</span>
-            <button class="close-btn" onclick="this.parentElement.parentElement.parentElement.remove()">&times;</button>
+      const profile = await getLatestProfile();
+      openModal('Profile', `
+        <form class="modal-body-list" onsubmit="saveProfile(event)">
+          <div style="font-size: 28px; font-weight: 700; color: #24140c;">Your Details</div>
+          <label style="font-size: 14px; font-weight: 700; color: #24140c;">Email</label>
+          <input type="email" value="${escapeHtml(profile.email || user.email || '')}" readonly style="width: 100%; padding: 14px 16px; border: 1px solid #e7d8cc; border-radius: 14px; background: #f9f4ef; color: #7a6358;">
+          <label style="font-size: 14px; font-weight: 700; color: #24140c;">Full Name</label>
+          <input type="text" id="profileName" value="${escapeHtml(profile.name || user.name || '')}" required style="width: 100%; padding: 14px 16px; border: 1px solid #e7d8cc; border-radius: 14px;">
+          <label style="font-size: 14px; font-weight: 700; color: #24140c;">Phone</label>
+          <input type="text" id="profilePhone" value="${escapeHtml(profile.phone || '')}" placeholder="Enter your phone number" style="width: 100%; padding: 14px 16px; border: 1px solid #e7d8cc; border-radius: 14px;">
+          <label style="font-size: 14px; font-weight: 700; color: #24140c;">Address</label>
+          <textarea id="profileAddress" rows="3" placeholder="Enter your address" style="width: 100%; padding: 14px 16px; border: 1px solid #e7d8cc; border-radius: 14px; resize: vertical;">${escapeHtml(profile.address || '')}</textarea>
+          <button class="btn-primary" type="submit">Save Changes</button>
+          <button class="btn-primary" type="button" onclick="logout()" style="background: linear-gradient(135deg, #6d3f24, #8d5b3a) !important;">Logout</button>
+        </form>
+      `);
+    }
+
+    function viewFavorites() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (!user) {
+        showNotification('Please login', 'info');
+        return;
+      }
+
+      if (!favoriteRestaurants.length && !favoriteMenuItems.length) {
+        showNotification('No favorites added yet', 'info');
+        return;
+      }
+
+      const restaurantsHtml = favoriteRestaurants.map((restaurant) => `
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f2e2d8; align-items: center;">
+          <div>
+            <div style="font-weight: 700;">${restaurant.name}</div>
+            <div style="font-size: 13px; color: #7a6358;">${(restaurant.cuisines || []).join(', ')}</div>
           </div>
-          <p><strong>Name:</strong> ${user.name}</p>
-          <p><strong>Email:</strong> ${user.email}</p>
-          <button class="btn-primary" onclick="logout()">Logout</button>
+          <button class="btn-primary" style="width:auto; padding: 10px 16px;" onclick="window.location.href='restaurant.html?id=${restaurant._id}'">Open</button>
         </div>
-      `;
-      document.body.appendChild(modal);
+      `).join('');
+
+      const itemsHtml = favoriteMenuItems.map((item) => `
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f2e2d8; align-items: center;">
+          <div>
+            <div style="font-weight: 700;">${item.name}</div>
+            <div style="font-size: 13px; color: #7a6358;">${item.restaurantName || 'CraveKart'} • Rs.${item.price}</div>
+          </div>
+          <button class="btn-primary" style="width:auto; padding: 10px 16px;" onclick="window.location.href='restaurant.html?id=${item.restaurantId}'">View</button>
+        </div>
+      `).join('');
+
+      openModal('Your Favorites', `<div>${restaurantsHtml}${itemsHtml}</div>`);
     }
 
     function logout() {
       localStorage.removeItem('user');
-      location.reload();
+      localStorage.removeItem('token');
+      showNotification('Logged out successfully', 'success');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 600);
     }
 
     function saveCart() {
@@ -655,11 +803,34 @@
       }
     }
 
+    function loadFavoriteRestaurants() {
+      const storedRestaurants = localStorage.getItem('favoriteRestaurants');
+      if (storedRestaurants) {
+        favoriteRestaurants = JSON.parse(storedRestaurants);
+      }
+    }
+
     function loadFavoriteMenuItems() {
       const storedFavorites = localStorage.getItem('favoriteMenuItems');
       if (storedFavorites) {
         favoriteMenuItems = JSON.parse(storedFavorites);
       }
+    }
+
+    function openModal(title, body) {
+      document.querySelectorAll('.modal.dynamic-modal').forEach((modal) => modal.remove());
+      const modal = document.createElement('div');
+      modal.className = 'modal show dynamic-modal';
+      modal.innerHTML = `
+        <div class="modal-content" style="width: 90%; max-width: 680px; max-height: 80vh; overflow-y: auto;">
+          <div class="modal-header">
+            <span>${title}</span>
+            <button class="close-btn" onclick="this.closest('.modal').remove()">&times;</button>
+          </div>
+          ${body}
+        </div>
+      `;
+      document.body.appendChild(modal);
     }
 
     function showNotification(msg, type) {
@@ -668,6 +839,198 @@
       notification.textContent = msg;
       document.body.appendChild(notification);
       setTimeout(() => notification.remove(), 2000);
+    }
+
+    function getStoredProfile() {
+      return JSON.parse(localStorage.getItem('userProfile') || '{}');
+    }
+
+    async function getLatestProfile() {
+      const token = localStorage.getItem('token');
+      const storedProfile = getStoredProfile();
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+      if (!token) {
+        return storedProfile;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/auth/profile`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const profile = await response.json();
+
+        if (!response.ok) {
+          throw new Error(profile.message || 'Failed to load profile');
+        }
+
+        const normalizedProfile = {
+          email: profile.email || user.email || '',
+          name: profile.name || user.name || '',
+          phone: profile.phone || '',
+          address: profile.addresses?.[0]?.street || ''
+        };
+
+        localStorage.setItem('userProfile', JSON.stringify(normalizedProfile));
+        localStorage.setItem('user', JSON.stringify({
+          ...user,
+          name: normalizedProfile.name || user.name,
+          email: normalizedProfile.email || user.email
+        }));
+
+        const profileBtn = document.getElementById('profileBtn');
+        if (profileBtn) {
+          profileBtn.innerHTML = `&#128100; ${normalizedProfile.name || 'Account'}`;
+        }
+
+        return normalizedProfile;
+      } catch (error) {
+        console.warn('Profile fetch error:', error);
+        return storedProfile;
+      }
+    }
+
+    async function saveProfile(event) {
+      event.preventDefault();
+
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      const profileData = {
+        name: document.getElementById('profileName')?.value.trim() || user.name || '',
+        phone: document.getElementById('profilePhone')?.value.trim() || '',
+        address: document.getElementById('profileAddress')?.value.trim() || '',
+        email: user.email || ''
+      };
+
+      const token = localStorage.getItem('token');
+
+      try {
+        if (token) {
+          const response = await fetch(`${API_BASE_URL}/auth/profile`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(profileData)
+          });
+
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(result.message || 'Failed to update profile');
+          }
+
+          applyUpdatedProfile(result.user || profileData);
+        } else {
+          applyUpdatedProfile(profileData);
+        }
+
+        document.querySelectorAll('.modal.dynamic-modal').forEach((modal) => modal.remove());
+        showNotification('Profile updated successfully', 'success');
+      } catch (error) {
+        console.error('Profile update error:', error);
+        showNotification(error.message || 'Unable to save profile', 'error');
+      }
+    }
+
+    function applyUpdatedProfile(profile) {
+      const existingUser = JSON.parse(localStorage.getItem('user') || '{}');
+      const updatedUser = {
+        ...existingUser,
+        ...profile,
+        id: profile.id || existingUser.id,
+        _id: profile.id || existingUser._id || existingUser.id
+      };
+
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      localStorage.setItem('userProfile', JSON.stringify({
+        email: updatedUser.email || '',
+        name: updatedUser.name || '',
+        phone: profile.phone || '',
+        address: profile.address || ''
+      }));
+
+      const profileBtn = document.getElementById('profileBtn');
+      if (profileBtn) {
+        profileBtn.innerHTML = `&#128100; ${updatedUser.name || 'Account'}`;
+      }
+    }
+
+    function applyImageFallback(imageEl) {
+      const fallback = imageEl.dataset.fallback;
+      if (!fallback || imageEl.dataset.fallbackApplied === 'true') {
+        return;
+      }
+      imageEl.dataset.fallbackApplied = 'true';
+      imageEl.src = fallback;
+    }
+
+    function getRestaurantImage(restaurant) {
+      return restaurant.image || getRestaurantFallbackImage(restaurant);
+    }
+
+    function getRestaurantFallbackImage(restaurant) {
+      const cuisines = ((restaurant.cuisines || []).join(' ') + ' ' + (restaurant.name || '')).toLowerCase();
+
+      if (cuisines.includes('pizza') || cuisines.includes('italian')) {
+        return 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80';
+      }
+      if (cuisines.includes('burger') || cuisines.includes('fast food')) {
+        return 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80';
+      }
+      if (cuisines.includes('chinese') || cuisines.includes('asian') || cuisines.includes('wok')) {
+        return 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80';
+      }
+      if (cuisines.includes('dessert') || cuisines.includes('bakery') || cuisines.includes('cake')) {
+        return 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80';
+      }
+      if (cuisines.includes('indian') || cuisines.includes('biryani') || cuisines.includes('curry')) {
+        return 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80';
+      }
+      if (cuisines.includes('cafe') || cuisines.includes('breakfast') || cuisines.includes('brunch')) {
+        return 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80';
+      }
+
+      return 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80';
+    }
+
+    function getMenuItemImage(item) {
+      return item.image || getMenuItemFallbackImage(item);
+    }
+
+    function getMenuItemFallbackImage(item) {
+      const text = `${item.name || ''} ${item.category || ''} ${item.description || ''}`.toLowerCase();
+
+      if (text.includes('pizza')) {
+        return 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('burger')) {
+        return 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('biryani') || text.includes('curry') || text.includes('paneer') || text.includes('naan')) {
+        return 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('noodle') || text.includes('fried rice') || text.includes('wok') || text.includes('chinese')) {
+        return 'https://images.unsplash.com/photo-1617622141573-1d6a6f43fbbc?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('cake') || text.includes('dessert') || text.includes('bakery') || text.includes('pastry')) {
+        return 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('coffee') || text.includes('tea') || text.includes('beverage') || text.includes('juice')) {
+        return 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('breakfast') || text.includes('pancake') || text.includes('toast') || text.includes('egg')) {
+        return 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80';
+      }
+
+      return 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80';
+    }
+
+    function escapeHtml(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
   </script>
 </body>

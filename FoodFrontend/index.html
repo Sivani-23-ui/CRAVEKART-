@@ -5,26 +5,448 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CraveKart - Food Delivery App</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+      background:
+        linear-gradient(145deg, rgba(95, 50, 31, 0.18), rgba(215, 167, 84, 0.12), rgba(246, 240, 230, 0.9)),
+        url('https://images.unsplash.com/photo-1498579809087-ef1e558fd1da?auto=format&fit=crop&w=1800&q=80') center/cover fixed no-repeat;
+      color: #24140c;
+      position: relative;
+      isolation: isolate;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 247, 238, 0.74), rgba(255, 252, 247, 0.9)),
+        radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.4), transparent 26%),
+        radial-gradient(circle at 82% 14%, rgba(255, 255, 255, 0.26), transparent 22%);
+      backdrop-filter: blur(10px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 24px;
+      background: rgba(255, 248, 242, 0.9);
+      border-bottom: 1px solid rgba(141, 91, 58, 0.1);
+      box-shadow: 0 10px 24px rgba(79, 40, 18, 0.08);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      text-decoration: none;
+      background: linear-gradient(135deg, #6d3f24 0%, #b9772b 52%, #58663d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+
+    .search-container {
+      flex: 1;
+      max-width: 460px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(239, 79, 95, 0.12);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 14px;
+      box-shadow: inset 0 1px 2px rgba(88, 33, 4, 0.05);
+    }
+
+    .search-container input:focus {
+      outline: none;
+      border-color: #8d5b3a;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #3f281d;
+    }
+
+    .nav-btn:hover {
+      color: #8d5b3a;
+    }
+
+    .login-btn,
+    .signup-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .login-btn {
+      color: #8d5b3a;
+      border: 1px solid rgba(141, 91, 58, 0.22);
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .signup-btn {
+      border: none;
+      background: linear-gradient(135deg, #6d3f24, #b9772b);
+      color: white;
+    }
+
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      padding: 110px 24px 120px;
+      color: white;
+      text-align: center;
+      background:
+        linear-gradient(120deg, rgba(52, 27, 16, 0.84), rgba(104, 57, 35, 0.74), rgba(86, 98, 59, 0.56)),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    }
+
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,0.22), transparent 18%),
+        radial-gradient(circle at 82% 24%, rgba(255,255,255,0.15), transparent 16%),
+        linear-gradient(to bottom, rgba(0,0,0,0.02), rgba(0,0,0,0.3));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-content h1 {
+      font-size: 58px;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      text-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      opacity: 0.95;
+      color: rgba(255, 249, 242, 0.94);
+    }
+
+    .filter-bar {
+      max-width: 1200px;
+      margin: -34px auto 30px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      background: rgba(255, 252, 249, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(141, 91, 58, 0.12);
+      border-radius: 22px;
+      box-shadow: 0 16px 32px rgba(88, 33, 4, 0.1);
+    }
+
+    .filter-btn {
+      border: 1px solid rgba(239, 79, 95, 0.12);
+      background: white;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      color: #6b4231;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: linear-gradient(135deg, #6d3f24, #b9772b);
+      color: white;
+      border-color: transparent;
+    }
+
+    .restaurants-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px 50px;
+    }
+
+    .restaurants-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .restaurants-copy p {
+      color: #6d564b;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .section-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(141, 91, 58, 0.12);
+      box-shadow: 0 10px 24px rgba(88, 33, 4, 0.08);
+      font-size: 13px;
+      font-weight: 700;
+      color: #7a4632;
+    }
+
+    .restaurants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .restaurant-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(239, 79, 95, 0.14);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 34px rgba(110, 41, 0, 0.12);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .restaurant-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 24px 44px rgba(110, 41, 0, 0.16);
+    }
+
+    .restaurant-image-wrap {
+      position: relative;
+    }
+
+    .restaurant-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .restaurant-image-overlay {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: white;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .restaurant-favorite-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      font-size: 20px;
+      color: #8f7f78;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .restaurant-favorite-btn.active {
+      background: linear-gradient(135deg, #6d3f24, #58663d);
+      color: white;
+      border-color: transparent;
+    }
+
+    .restaurant-info {
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255, 245, 234, 0.94));
+    }
+
+    .restaurant-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .restaurant-cuisines {
+      color: #666;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .restaurant-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #666;
+      gap: 10px;
+    }
+
+    footer {
+      background: linear-gradient(180deg, rgba(37, 21, 14, 0.96), rgba(23, 12, 8, 0.98));
+      color: #ddd;
+      padding: 42px 24px;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 12px;
+      color: white;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section li {
+      margin-bottom: 10px;
+    }
+
+    .footer-section a {
+      color: #ddd;
+      text-decoration: none;
+    }
+
+    .footer-section a:hover {
+      color: #d5a146;
+    }
+
+    .modal-body-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-item-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f2e2d8;
+      align-items: center;
+    }
+
+    .modal .btn-primary,
+    .dynamic-modal .btn-primary {
+      background: linear-gradient(135deg, #6d3f24, #b9772b) !important;
+      color: white !important;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 10px 20px rgba(88, 33, 4, 0.14);
+    }
+
+    .modal .btn-primary:hover,
+    .dynamic-modal .btn-primary:hover {
+      background: linear-gradient(135deg, #5b331d, #8d5b3a) !important;
+    }
+
+    .cart-badge {
+      background: linear-gradient(135deg, #6d3f24, #b9772b) !important;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 14px rgba(88, 33, 4, 0.18);
+    }
+
+    .modal .modal-action-btn,
+    .dynamic-modal .modal-action-btn {
+      width: auto;
+      padding: 8px 14px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-wrap: wrap;
+      }
+
+      .search-container {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+      }
+
+      .hero-content h1 {
+        font-size: 40px;
+      }
+
+      .hero-content p {
+        font-size: 17px;
+      }
+
+      .restaurants-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 <body>
-
-  <!-- Header Navigation -->
   <header>
     <nav>
-      <a href="index.html" class="logo">🍔 CraveKart</a>
+      <a href="index.html" class="logo">&#127828; CraveKart</a>
       <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search for restaurants or dishes...">
+        <input type="text" id="searchInput" placeholder="Search for restaurants or cuisines...">
       </div>
       <div class="nav-actions">
-        <button class="nav-btn" id="favBtn">❤️ Favorites</button>
+        <button class="nav-btn" id="favBtn">&#10084;&#65039; Favorites</button>
         <button class="nav-btn" id="ordersBtn">Orders</button>
         <div class="cart-icon-wrapper">
-          <button class="nav-btn" id="cartBtn">🛒 Cart</button>
+          <button class="nav-btn" id="cartBtn">&#128722; Cart</button>
           <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
         </div>
-        <button class="nav-btn" id="profileBtn">👤 Account</button>
-        <button class="nav-btn" id="adminBtn" style="display:none;">🛠️ Admin</button>
-        <button class="nav-btn" id="restBtn" style="display:none;">🏪 Restaurant</button>
+        <button class="nav-btn" id="profileBtn">&#128100; Account</button>
+        <button class="nav-btn" id="adminBtn" style="display:none;">&#128736;&#65039; Admin</button>
+        <button class="nav-btn" id="restBtn" style="display:none;">&#127970; Restaurant</button>
         <button class="nav-btn" id="logoutBtn" style="display:none;">Logout</button>
         <button class="login-btn" id="loginBtn">Login</button>
         <button class="signup-btn" id="signupBtn">Sign Up</button>
@@ -32,15 +454,13 @@
     </nav>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero-section">
     <div class="hero-content">
-      <h1>Order Food Online</h1>
-      <p>Discover your favorite restaurants and get fast delivery to your doorstep</p>
+      <h1>Bring your favorite meals home in minutes.</h1>
+      <p>Browse top restaurants, save your go-to picks, and place orders with a storefront that actually works end to end.</p>
     </div>
   </section>
 
-  <!-- Filter Bar -->
   <div class="filter-bar">
     <button class="filter-btn active" data-filter="all">All</button>
     <button class="filter-btn" data-filter="pizza">Pizza</button>
@@ -51,12 +471,11 @@
     <button class="filter-btn" data-filter="beverages">Beverages</button>
   </div>
 
-  <!-- Restaurants Container -->
   <div class="restaurants-container">
     <div class="restaurants-header">
       <div class="restaurants-copy">
         <h2>Top Restaurants</h2>
-        <p>Tap the heart on any restaurant card to save it to your favorites list and revisit it anytime from the top menu.</p>
+        <p>Tap the heart on any restaurant card to save it, then jump back into your favorites, cart, or order history from the top menu.</p>
       </div>
       <div class="section-chip">Curated for your cravings</div>
     </div>
@@ -67,119 +486,547 @@
     </div>
   </div>
 
-  <!-- Login Modal -->
-  <div class="modal" id="loginModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <span>Login</span>
-        <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
-      </div>
-      <form id="loginForm">
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="loginEmail" placeholder="you@email.com" required>
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="loginPassword" placeholder="••••••" required>
-        </div>
-        <div class="form-group">
-          <label>Account Type</label>
-          <select id="loginUserType">
-            <option value="user">Customer</option>
-            <option value="restaurant">Restaurant</option>
-            <option value="admin">Admin</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-primary">Login</button>
-      </form>
-      <p style="margin-top: 16px; text-align: center; color: #666;">
-        Don't have account? <a href="#" onclick="switchModal('loginModal', 'signupModal')" style="color: var(--primary-color); text-decoration: none;">Sign Up</a>
-      </p>
-    </div>
-  </div>
-
-  <!-- Sign Up Modal -->
-  <div class="modal" id="signupModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <span>Sign Up</span>
-        <button class="close-btn" onclick="closeModal('signupModal')">&times;</button>
-      </div>
-      <form id="signupForm">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" id="signupName" placeholder="John Doe" required>
-        </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="signupEmail" placeholder="your@email.com" required>
-        </div>
-        <div class="form-group">
-          <label>Phone</label>
-          <input type="tel" id="signupPhone" placeholder="+91 XXXXXXXXXX" required>
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="signupPassword" placeholder="••••••" required>
-        </div>
-        <div class="form-group">
-          <label>Account Type</label>
-          <select id="signupUserType" required>
-            <option value="user">Customer</option>
-            <option value="restaurant">Restaurant</option>
-            <option value="admin">Admin</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-primary">Sign Up</button>
-      </form>
-      <p style="margin-top: 16px; text-align: center; color: #666;">
-        Already have account? <a href="#" onclick="switchModal('signupModal', 'loginModal')" style="color: var(--primary-color); text-decoration: none;">Login</a>
-      </p>
-    </div>
-  </div>
-
-  <!-- Footer -->
   <footer>
     <div class="footer-content">
       <div class="footer-section">
-        <h3>About CraveKart</h3>
+        <h3>CraveKart</h3>
         <ul>
           <li><a href="#">About Us</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="#">Food Stories</a></li>
           <li><a href="#">Careers</a></li>
-        </ul>
-      </div>
-      <div class="footer-section">
-        <h3>Partnerships</h3>
-        <ul>
-          <li><a href="#">Restaurant Partners</a></li>
-          <li><a href="#">Delivery Partners</a></li>
-          <li><a href="#">Corporate</a></li>
         </ul>
       </div>
       <div class="footer-section">
         <h3>Support</h3>
         <ul>
-          <li><a href="#">FAQs</a></li>
           <li><a href="#">Help Center</a></li>
-          <li><a href="#">Terms & Conditions</a></li>
-          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">FAQs</a></li>
         </ul>
       </div>
       <div class="footer-section">
-        <h3>Download App</h3>
+        <h3>For Partners</h3>
         <ul>
-          <li><a href="#">iOS App</a></li>
-          <li><a href="#">Android App</a></li>
+          <li><a href="register.html">Join as Restaurant</a></li>
+          <li><a href="restaurant-dashboard.html">Restaurant Dashboard</a></li>
+          <li><a href="admin.html">Admin Panel</a></li>
         </ul>
       </div>
     </div>
   </footer>
 
-  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
-  <script src="script.js"></script>
+  <script>
+    const API_BASE_URL = "http://localhost:5000/api";
+    let restaurants = [];
+    let filteredRestaurants = [];
+    let currentUser = null;
+    let cart = [];
+    let favoriteRestaurants = [];
+    let favoriteMenuItems = [];
 
+    document.addEventListener("DOMContentLoaded", () => {
+      currentUser = JSON.parse(localStorage.getItem("user") || "null");
+      cart = JSON.parse(localStorage.getItem("cart") || "[]");
+      favoriteRestaurants = JSON.parse(localStorage.getItem("favoriteRestaurants") || "[]");
+      favoriteMenuItems = JSON.parse(localStorage.getItem("favoriteMenuItems") || "[]");
+
+      bindEvents();
+      updateAuthUI();
+      updateCartBadge();
+      loadRestaurants();
+    });
+
+    function bindEvents() {
+      document.getElementById("loginBtn").addEventListener("click", () => window.location.href = "login.html");
+      document.getElementById("signupBtn").addEventListener("click", () => window.location.href = "register.html");
+      document.getElementById("adminBtn").addEventListener("click", () => window.location.href = "admin.html");
+      document.getElementById("restBtn").addEventListener("click", () => window.location.href = "restaurant-dashboard.html");
+      document.getElementById("logoutBtn").addEventListener("click", logout);
+      document.getElementById("profileBtn").addEventListener("click", viewProfile);
+      document.getElementById("cartBtn").addEventListener("click", viewCart);
+      document.getElementById("favBtn").addEventListener("click", viewFavorites);
+      document.getElementById("ordersBtn").addEventListener("click", viewOrders);
+      document.getElementById("searchInput").addEventListener("input", handleSearch);
+      document.querySelectorAll(".filter-btn").forEach((btn) => btn.addEventListener("click", handleFilter));
+    }
+
+    async function loadRestaurants() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/restaurants/all`);
+        const data = await response.json();
+        restaurants = Array.isArray(data) ? data : [];
+      } catch (error) {
+        console.error("Restaurants load error:", error);
+        restaurants = [];
+      }
+
+      filteredRestaurants = [...restaurants];
+      renderRestaurants(filteredRestaurants);
+    }
+
+    function renderRestaurants(list) {
+      const grid = document.getElementById("restaurantsGrid");
+      if (!list.length) {
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #666;">No restaurants found.</p>';
+        return;
+      }
+
+      grid.innerHTML = list.map((restaurant) => `
+        <div class="restaurant-card" onclick="openRestaurant('${restaurant._id}', '${escapeJs(restaurant.name)}')">
+          <div class="restaurant-image-wrap">
+            <img
+              src="${getRestaurantImage(restaurant)}"
+              data-fallback="${getRestaurantFallbackImage(restaurant)}"
+              onerror="applyImageFallback(this)"
+              alt="${restaurant.name}"
+              class="restaurant-image"
+            >
+            <button class="restaurant-favorite-btn ${isFavoriteRestaurant(restaurant._id) ? "active" : ""}" onclick="toggleFavoriteRestaurant(event, '${restaurant._id}')">
+              ${isFavoriteRestaurant(restaurant._id) ? "&#9829;" : "&#9825;"}
+            </button>
+            <div class="restaurant-image-overlay">
+              <span>&#11088;</span>
+              <span>${restaurant.rating || 4.5}</span>
+            </div>
+          </div>
+          <div class="restaurant-info">
+            <div class="restaurant-name">${restaurant.name}</div>
+            <div class="restaurant-cuisines">${(restaurant.cuisines || []).join(", ") || "Multiple cuisines"}</div>
+            <div class="restaurant-meta">
+              <span>&#128666; ${restaurant.deliveryTime || 30} min</span>
+              <span>&#8377;${restaurant.deliveryFee || 20} delivery</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleSearch(event) {
+      const query = event.target.value.trim().toLowerCase();
+      applyFilters(query, document.querySelector(".filter-btn.active")?.dataset.filter || "all");
+    }
+
+    function handleFilter(event) {
+      document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
+      event.target.classList.add("active");
+      applyFilters(document.getElementById("searchInput").value.trim().toLowerCase(), event.target.dataset.filter);
+    }
+
+    function applyFilters(query, filter) {
+      filteredRestaurants = restaurants.filter((restaurant) => {
+        const cuisines = (restaurant.cuisines || []).join(" ").toLowerCase();
+        const matchesSearch = !query || restaurant.name.toLowerCase().includes(query) || cuisines.includes(query);
+        const matchesFilter = filter === "all" || cuisines.includes(filter.toLowerCase());
+        return matchesSearch && matchesFilter;
+      });
+
+      renderRestaurants(filteredRestaurants);
+    }
+
+    function openRestaurant(id, name) {
+      localStorage.setItem("selectedRestaurant", JSON.stringify({ id, name }));
+      window.location.href = `restaurant.html?id=${id}`;
+    }
+
+    function isFavoriteRestaurant(id) {
+      return favoriteRestaurants.some((restaurant) => restaurant._id === id);
+    }
+
+    function toggleFavoriteRestaurant(event, id) {
+      event.stopPropagation();
+      if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const restaurant = restaurants.find((item) => item._id === id);
+      if (!restaurant) {
+        return;
+      }
+
+      const existingIndex = favoriteRestaurants.findIndex((item) => item._id === id);
+      if (existingIndex >= 0) {
+        favoriteRestaurants.splice(existingIndex, 1);
+        showNotification(`${restaurant.name} removed from favorites`, "info");
+      } else {
+        favoriteRestaurants.push(restaurant);
+        showNotification(`${restaurant.name} added to favorites`, "success");
+      }
+
+      localStorage.setItem("favoriteRestaurants", JSON.stringify(favoriteRestaurants));
+      renderRestaurants(filteredRestaurants);
+    }
+
+    function updateAuthUI() {
+      const loginBtn = document.getElementById("loginBtn");
+      const signupBtn = document.getElementById("signupBtn");
+      const profileBtn = document.getElementById("profileBtn");
+      const adminBtn = document.getElementById("adminBtn");
+      const restBtn = document.getElementById("restBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      if (currentUser) {
+        loginBtn.style.display = "none";
+        signupBtn.style.display = "none";
+        logoutBtn.style.display = "inline-flex";
+        profileBtn.innerHTML = `&#128100; ${currentUser.name}`;
+        adminBtn.style.display = currentUser.role === "ADMIN" ? "inline-flex" : "none";
+        restBtn.style.display = currentUser.role === "RESTAURANT" ? "inline-flex" : "none";
+      } else {
+        loginBtn.style.display = "inline-flex";
+        signupBtn.style.display = "inline-flex";
+        logoutBtn.style.display = "none";
+        adminBtn.style.display = "none";
+        restBtn.style.display = "none";
+        profileBtn.innerHTML = "&#128100; Account";
+      }
+    }
+
+    function updateCartBadge() {
+      const badge = document.getElementById("cartBadge");
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      if (totalItems > 0) {
+        badge.textContent = totalItems;
+        badge.style.display = "flex";
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    function viewCart() {
+      if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (!cart.length) {
+        showNotification("Your cart is empty", "info");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const body = `
+        <div class="modal-body-list">
+          ${cart.map((item, index) => `
+            <div class="modal-item-row">
+              <div>
+                <div style="font-weight: 700;">${item.name}</div>
+                <div style="font-size: 13px; color: #7a6358;">Qty: ${item.quantity}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <strong>&#8377;${item.price * item.quantity}</strong>
+                <button class="btn-primary modal-action-btn" onclick="removeCartItem(${index})">Remove</button>
+              </div>
+            </div>
+          `).join("")}
+          <div style="display: flex; justify-content: space-between; padding-top: 8px;">
+            <strong>Total</strong>
+            <strong>&#8377;${total}</strong>
+          </div>
+          <button class="btn-primary" onclick="window.location.href='cart.html'">Proceed to Checkout</button>
+        </div>
+      `;
+
+      openModal("Shopping Cart", body);
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveCartToStorage();
+      updateCartBadge();
+      document.querySelectorAll(".modal.dynamic-modal").forEach((modal) => modal.remove());
+      if (cart.length) {
+        viewCart();
+      } else {
+        showNotification("Your cart is empty", "info");
+      }
+    }
+
+    function viewFavorites() {
+      if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (!favoriteRestaurants.length && !favoriteMenuItems.length) {
+        showNotification("No favorites added yet", "info");
+        return;
+      }
+
+      const restaurantsHtml = favoriteRestaurants.map((restaurant) => `
+        <div class="modal-item-row">
+          <div>
+            <div style="font-weight: 700;">${restaurant.name}</div>
+            <div style="font-size: 13px; color: #7a6358;">${(restaurant.cuisines || []).join(", ")}</div>
+          </div>
+          <button class="btn-primary" style="width:auto; padding: 10px 16px;" onclick="openRestaurant('${restaurant._id}', '${escapeJs(restaurant.name)}')">Open</button>
+        </div>
+      `).join("");
+
+      const itemsHtml = favoriteMenuItems.map((item) => `
+        <div class="modal-item-row">
+          <div>
+            <div style="font-weight: 700;">${item.name}</div>
+            <div style="font-size: 13px; color: #7a6358;">${item.restaurantName || "CraveKart"} • &#8377;${item.price}</div>
+          </div>
+          <button class="btn-primary" style="width:auto; padding: 10px 16px;" onclick="window.location.href='restaurant.html?id=${item.restaurantId}'">View</button>
+        </div>
+      `).join("");
+
+      openModal("Your Favorites", `<div class="modal-body-list">${restaurantsHtml}${itemsHtml}</div>`);
+    }
+
+    async function viewOrders() {
+      if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      try {
+        const userId = currentUser._id || currentUser.id;
+        const response = await fetch(`${API_BASE_URL}/orders/user/${userId}`);
+        const orders = await response.json();
+        if (!response.ok) {
+          throw new Error(orders.message || "Unable to load orders");
+        }
+
+        const body = !orders.length
+          ? '<p style="color: #7a6358;">You have not placed any orders yet.</p>'
+          : orders.map((order) => `
+              <div class="modal-item-row">
+                <div>
+                  <div style="font-weight: 700;">${order.restaurant?.name || "Restaurant"}</div>
+                  <div style="font-size: 13px; color: #7a6358;">Order ID: ${order.orderId}</div>
+                  <div style="font-size: 13px; color: #7a6358;">Status: ${formatText(order.status)}</div>
+                </div>
+                <button class="btn-primary" style="width:auto; padding: 10px 16px;" onclick="window.location.href='track.html?orderId=${order.orderId}'">Track</button>
+              </div>
+            `).join("");
+
+        openModal("My Orders", `<div class="modal-body-list">${body}</div>`);
+      } catch (error) {
+        console.error("Orders error:", error);
+        showNotification(error.message || "Unable to load orders", "error");
+      }
+    }
+
+    async function viewProfile() {
+      if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const profile = await getLatestProfile();
+      openModal("Profile", `
+        <form class="modal-body-list" onsubmit="saveProfile(event)">
+          <div style="font-size: 28px; font-weight: 700; color: #24140c;">Your Details</div>
+          <label style="font-size: 14px; font-weight: 700; color: #24140c;">Email</label>
+          <input type="email" value="${escapeHtml(profile.email || currentUser.email || "")}" readonly style="width: 100%; padding: 14px 16px; border: 1px solid #e7d8cc; border-radius: 14px; background: #f9f4ef; color: #7a6358;">
+          <label style="font-size: 14px; font-weight: 700; color: #24140c;">Full Name</label>
+          <input type="text" id="profileName" value="${escapeHtml(profile.name || currentUser.name || "")}" required style="width: 100%; padding: 14px 16px; border: 1px solid #e7d8cc; border-radius: 14px;">
+          <label style="font-size: 14px; font-weight: 700; color: #24140c;">Phone</label>
+          <input type="text" id="profilePhone" value="${escapeHtml(profile.phone || "")}" placeholder="Enter your phone number" style="width: 100%; padding: 14px 16px; border: 1px solid #e7d8cc; border-radius: 14px;">
+          <label style="font-size: 14px; font-weight: 700; color: #24140c;">Address</label>
+          <textarea id="profileAddress" rows="3" placeholder="Enter your address" style="width: 100%; padding: 14px 16px; border: 1px solid #e7d8cc; border-radius: 14px; resize: vertical;">${escapeHtml(profile.address || "")}</textarea>
+          <button class="btn-primary" type="submit">Save Changes</button>
+          <button class="btn-primary" type="button" onclick="logout()" style="background: linear-gradient(135deg, #6d3f24, #8d5b3a) !important;">Logout</button>
+        </form>
+      `);
+    }
+
+    function logout() {
+      localStorage.removeItem("user");
+      localStorage.removeItem("token");
+      currentUser = null;
+      updateAuthUI();
+      showNotification("Logged out successfully", "success");
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 600);
+    }
+
+    function openModal(title, body) {
+      document.querySelectorAll(".modal.dynamic-modal").forEach((modal) => modal.remove());
+      const modal = document.createElement("div");
+      modal.className = "modal show dynamic-modal";
+      modal.innerHTML = `
+        <div class="modal-content" style="width: 90%; max-width: 680px; max-height: 80vh; overflow-y: auto;">
+          <div class="modal-header">
+            <span>${title}</span>
+            <button class="close-btn" onclick="this.closest('.modal').remove()">&times;</button>
+          </div>
+          ${body}
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function showNotification(message, type = "info") {
+      const notification = document.createElement("div");
+      notification.className = `notification ${type}`;
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      setTimeout(() => notification.remove(), 2400);
+    }
+
+    function getStoredProfile() {
+      return JSON.parse(localStorage.getItem("userProfile") || "{}");
+    }
+
+    async function getLatestProfile() {
+      const token = localStorage.getItem("token");
+      const storedProfile = getStoredProfile();
+
+      if (!token) {
+        return storedProfile;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/auth/profile`, {
+          headers: { "Authorization": `Bearer ${token}` }
+        });
+        const profile = await response.json();
+
+        if (!response.ok) {
+          throw new Error(profile.message || "Failed to load profile");
+        }
+
+        const normalizedProfile = {
+          email: profile.email || currentUser?.email || "",
+          name: profile.name || currentUser?.name || "",
+          phone: profile.phone || "",
+          address: profile.addresses?.[0]?.street || ""
+        };
+
+        localStorage.setItem("userProfile", JSON.stringify(normalizedProfile));
+        currentUser = {
+          ...currentUser,
+          name: normalizedProfile.name || currentUser?.name,
+          email: normalizedProfile.email || currentUser?.email
+        };
+        localStorage.setItem("user", JSON.stringify(currentUser));
+        updateAuthUI();
+        return normalizedProfile;
+      } catch (error) {
+        console.warn("Profile fetch error:", error);
+        return storedProfile;
+      }
+    }
+
+    async function saveProfile(event) {
+      event.preventDefault();
+
+      const profileData = {
+        name: document.getElementById("profileName")?.value.trim() || currentUser?.name || "",
+        phone: document.getElementById("profilePhone")?.value.trim() || "",
+        address: document.getElementById("profileAddress")?.value.trim() || "",
+        email: currentUser?.email || ""
+      };
+
+      const token = localStorage.getItem("token");
+
+      try {
+        if (token) {
+          const response = await fetch(`${API_BASE_URL}/auth/profile`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(profileData)
+          });
+
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(result.message || "Failed to update profile");
+          }
+
+          applyUpdatedProfile(result.user || profileData);
+        } else {
+          applyUpdatedProfile(profileData);
+        }
+
+        document.querySelectorAll(".modal.dynamic-modal").forEach((modal) => modal.remove());
+        showNotification("Profile updated successfully", "success");
+      } catch (error) {
+        console.error("Profile update error:", error);
+        showNotification(error.message || "Unable to save profile", "error");
+      }
+    }
+
+    function applyUpdatedProfile(profile) {
+      currentUser = {
+        ...currentUser,
+        ...profile,
+        id: profile.id || currentUser?.id,
+        _id: profile.id || currentUser?._id || currentUser?.id
+      };
+
+      const storedProfile = {
+        email: currentUser.email || "",
+        name: currentUser.name || "",
+        phone: profile.phone || "",
+        address: profile.address || ""
+      };
+
+      localStorage.setItem("user", JSON.stringify(currentUser));
+      localStorage.setItem("userProfile", JSON.stringify(storedProfile));
+      updateAuthUI();
+    }
+
+    function applyImageFallback(imageEl) {
+      const fallback = imageEl.dataset.fallback;
+      if (!fallback || imageEl.dataset.fallbackApplied === "true") {
+        return;
+      }
+      imageEl.dataset.fallbackApplied = "true";
+      imageEl.src = fallback;
+    }
+
+    function getRestaurantImage(restaurant) {
+      return restaurant.image || getRestaurantFallbackImage(restaurant);
+    }
+
+    function getRestaurantFallbackImage(restaurant) {
+      const cuisines = ((restaurant.cuisines || []).join(" ") + " " + (restaurant.name || "")).toLowerCase();
+
+      if (cuisines.includes("pizza") || cuisines.includes("italian")) {
+        return "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80";
+      }
+      if (cuisines.includes("burger") || cuisines.includes("fast food")) {
+        return "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80";
+      }
+      if (cuisines.includes("chinese") || cuisines.includes("asian") || cuisines.includes("wok")) {
+        return "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80";
+      }
+      if (cuisines.includes("dessert") || cuisines.includes("bakery") || cuisines.includes("cake")) {
+        return "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80";
+      }
+      if (cuisines.includes("indian") || cuisines.includes("biryani") || cuisines.includes("curry")) {
+        return "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80";
+      }
+      if (cuisines.includes("cafe") || cuisines.includes("breakfast") || cuisines.includes("brunch")) {
+        return "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80";
+      }
+
+      return "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80";
+    }
+
+    function escapeJs(value) {
+      return String(value).replace(/'/g, "\\'");
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatText(value) {
+      return String(value || "pending").replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+    }
+  </script>
 </body>
 </html>

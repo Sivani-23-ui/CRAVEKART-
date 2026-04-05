@@ -6,657 +6,282 @@
   <title>Track Order - CraveKart</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .track-container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 30px 20px;
+    body {
+      background:
+        linear-gradient(145deg, rgba(85, 49, 31, 0.14), rgba(206, 170, 105, 0.1), rgba(252, 249, 245, 0.94)),
+        url('https://images.unsplash.com/photo-1520201163981-8cc95007dd2e?auto=format&fit=crop&w=1600&q=80') center/cover fixed no-repeat;
     }
-
-    .track-header {
-      text-align: center;
-      margin-bottom: 40px;
+    .track-container { max-width: 920px; margin: 0 auto; padding: 34px 20px 50px; }
+    .panel {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 18px 30px rgba(77,24,8,0.08);
+      border: 1px solid rgba(141, 91, 58, 0.1);
+      margin-bottom: 24px;
     }
-
-    .track-header h1 {
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
-
-    .order-id {
-      font-size: 14px;
-      color: #666;
-    }
-
-    .status-timeline {
-      position: relative;
-      padding: 30px 0;
-      margin-bottom: 40px;
-    }
-
-    .timeline-step {
-      display: flex;
-      align-items: center;
-      margin-bottom: 30px;
-      position: relative;
-    }
-
-    .timeline-step::before {
-      content: '';
-      position: absolute;
-      left: 19px;
-      top: 40px;
-      width: 2px;
-      height: 50px;
-      background: #ddd;
-    }
-
-    .timeline-step.completed::before {
-      background: var(--success-color);
-    }
-
-    .timeline-step.current::before {
-      background: var(--primary-color);
-    }
-
-    .timeline-step:last-child::before {
-      display: none;
-    }
-
+    .track-header { text-align: center; }
+    .track-header h1 { font-size: 38px; margin-bottom: 10px; color: #2b160d; }
+    .order-id { font-size: 14px; color: #6d564b; }
+    .status-timeline { position: relative; padding: 10px 0; }
+    .timeline-step { display: flex; align-items: center; margin-bottom: 28px; position: relative; }
+    .timeline-step::before { content: ''; position: absolute; left: 19px; top: 40px; width: 2px; height: 48px; background: #d8c6b7; }
+    .timeline-step:last-child::before { display: none; }
+    .timeline-step.completed::before { background: #7c8d52; }
+    .timeline-step.current::before { background: #8d5b3a; }
     .timeline-dot {
       width: 40px;
       height: 40px;
       border-radius: 50%;
       background: white;
-      border: 3px solid #ddd;
+      border: 3px solid #d8c6b7;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-      margin-right: 20px;
+      font-size: 16px;
+      margin-right: 18px;
       flex-shrink: 0;
       z-index: 1;
+      color: #6d564b;
     }
-
-    .timeline-step.completed .timeline-dot {
-      background: var(--success-color);
-      border-color: var(--success-color);
-      color: white;
-    }
-
-    .timeline-step.current .timeline-dot {
-      background: var(--primary-color);
-      border-color: var(--primary-color);
-      color: white;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 79, 95, 0.7); }
-      50% { box-shadow: 0 0 0 10px rgba(239, 79, 95, 0); }
-    }
-
-    .timeline-content {
-      flex: 1;
-    }
-
-    .timeline-title {
-      font-weight: 700;
-      font-size: 16px;
-      margin-bottom: 5px;
-    }
-
-    .timeline-description {
-      color: #666;
-      font-size: 14px;
-    }
-
-    .timeline-time {
-      font-size: 12px;
-      color: #999;
-    }
-
+    .timeline-step.completed .timeline-dot { background: #7c8d52; border-color: #7c8d52; color: white; }
+    .timeline-step.current .timeline-dot { background: linear-gradient(135deg, #6d3f24, #b9772b); border-color: #8d5b3a; color: white; }
+    .timeline-title { font-weight: 700; margin-bottom: 4px; color: #2b160d; }
+    .timeline-description, .timeline-time { color: #6d564b; font-size: 14px; }
     .map-container {
-      background: linear-gradient(135deg, #f8efe7 0%, #f3d7bf 100%);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 30px;
+      background: linear-gradient(135deg, #fff8f1 0%, #f7e6d5 100%);
+      border-radius: 18px;
+      padding: 30px;
       min-height: 180px;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .map-placeholder {
       text-align: center;
+      border: 1px solid rgba(141, 91, 58, 0.08);
     }
-
-    .map-placeholder h3 {
-      font-size: 24px;
-      margin-bottom: 10px;
-    }
-
-    .order-details {
-      background: white;
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 25px;
-      margin-bottom: 30px;
-    }
-
-    .order-details h2 {
-      font-size: 20px;
-      margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--primary-color);
-    }
-
-    .detail-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .detail-row:last-child {
-      border: none;
-    }
-
-    .detail-label {
-      color: #666;
-      font-size: 14px;
-    }
-
-    .detail-value {
-      font-weight: 700;
-      color: var(--text-color);
-      text-align: right;
-    }
-
+    .map-container h3 { color: #6d3f24; font-size: 30px; margin-bottom: 10px; }
+    .order-details h2 { margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid rgba(141, 91, 58, 0.16); color: #2b160d; }
+    .detail-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #f2e2d8; }
+    .detail-label { color: #6d564b; font-size: 14px; }
+    .detail-value { font-weight: 700; color: var(--text-color); text-align: right; white-space: pre-line; }
     .driver-card {
-      background: linear-gradient(135deg, #ff7a59 0%, #7f56d9 100%);
+      background: linear-gradient(135deg, #6d3f24 0%, #b9772b 55%, #7c8d52 100%);
       color: white;
-      border-radius: 12px;
-      padding: 25px;
-      margin-bottom: 30px;
+      border-radius: 18px;
+      padding: 24px;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
+      box-shadow: 0 18px 30px rgba(88, 33, 4, 0.14);
     }
-
-    .driver-avatar {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      flex-shrink: 0;
-    }
-
-    .driver-info h3 {
-      margin-bottom: 5px;
-      font-size: 18px;
-    }
-
-    .driver-rating {
-      margin-bottom: 8px;
-      font-size: 14px;
-    }
-
-    .driver-actions {
-      margin-left: auto;
-      display: flex;
-      gap: 10px;
-    }
-
-    .driver-actions button {
-      background: white;
-      color: var(--primary-color);
+    .driver-avatar { width: 78px; height: 78px; border-radius: 50%; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 34px; flex-shrink: 0; }
+    .driver-actions { margin-left: auto; display: flex; gap: 10px; }
+    .driver-actions button, .action-button {
+      background: rgba(255,255,255,0.92);
+      color: #6d3f24;
       border: none;
       padding: 10px 16px;
-      border-radius: 6px;
+      border-radius: 12px;
       cursor: pointer;
-      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 16px rgba(88, 33, 4, 0.1);
+    }
+    .driver-actions button:hover, .action-button:hover {
+      background: #f8efe4;
+    }
+    .action-buttons { display: flex; gap: 14px; }
+    .action-button { flex: 1; }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      color: inherit;
+    }
+    .logo-icon,
+    .logo-text {
+      background: linear-gradient(135deg, #5b331d 0%, #8d5b3a 55%, #6f7d49 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .track-home-btn {
+      background: rgba(255,255,255,0.84);
+      border: 1px solid rgba(141, 91, 58, 0.14);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #3f281d;
       font-weight: 600;
-      transition: all 0.2s;
-    }
-
-    .action-buttons {
-      display: flex;
-      gap: 15px;
-      margin-top: 30px;
-    }
-
-    .action-button {
-      flex: 1;
-      padding: 12px;
-      border: 1px solid var(--border-color);
-      background: white;
-      border-radius: 6px;
       cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.2s;
     }
-
-    .action-button:hover {
-      border-color: var(--primary-color);
-      color: var(--primary-color);
+    .track-home-btn:hover {
+      color: #8d5b3a;
     }
-
-    .item-list {
-      white-space: pre-line;
+    .btn-primary {
+      background: linear-gradient(135deg, #6d3f24, #b9772b);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(88, 33, 4, 0.14);
+      transition: all 0.2s ease;
     }
-
-    @media (max-width: 768px) {
-      .driver-card {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .driver-actions {
-        margin-left: 0;
-        width: 100%;
-        flex-direction: column;
-      }
-
-      .driver-actions button {
-        width: 100%;
-      }
-
-      .detail-row {
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      .detail-value {
-        text-align: left;
-      }
-
-      .action-buttons {
-        flex-direction: column;
-      }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5c341d, #9f6824);
+      transform: translateY(-1px);
     }
+    @media (max-width: 768px) { .detail-row, .driver-card, .action-buttons { flex-direction: column; } .detail-value { text-align: left; } .driver-actions { margin-left: 0; width: 100%; flex-direction: column; } .map-container h3 { font-size: 24px; } }
   </style>
 </head>
 <body>
   <header>
     <nav>
-      <a href="index.html" class="logo">CraveKart</a>
+      <a href="index.html" class="logo">
+        <span class="logo-icon">&#127828;</span>
+        <span class="logo-text">CraveKart</span>
+      </a>
       <div style="flex: 1;"></div>
-      <div class="nav-actions">
-        <button class="nav-btn" onclick="window.location.href='index.html'">Home</button>
-      </div>
+      <div class="nav-actions"><button class="track-home-btn" onclick="window.location.href='index.html'">Home</button></div>
     </nav>
   </header>
-
   <div class="track-container">
-    <div class="track-header">
-      <h1>Order Tracking</h1>
-      <p class="order-id">Order ID: <span id="orderId">-</span></p>
-    </div>
-
-    <div class="map-container">
-      <div class="map-placeholder">
-        <h3 id="mapStatusTitle">Preparing your order</h3>
-        <p style="color: #666;" id="mapStatusText">We are syncing your latest restaurant and delivery updates.</p>
-      </div>
-    </div>
-
-    <div class="status-timeline" id="statusTimeline"></div>
-
-    <div class="driver-card" id="driverCard" style="display: none;">
-      <div class="driver-avatar">R</div>
-      <div class="driver-info">
-        <h3 id="driverName">CraveKart Rider</h3>
-        <div class="driver-rating" id="driverMeta">Assigned to your order</div>
-        <div style="font-size: 13px;">Phone: <span id="driverPhone">-</span></div>
-      </div>
-      <div class="driver-actions">
-        <button onclick="callDriver()">Call</button>
-        <button onclick="chatDriver()">Chat</button>
-        <button onclick="shareLocation()">Share</button>
-      </div>
-    </div>
-
-    <div class="order-details">
+    <div class="panel track-header"><h1>Order Tracking</h1><p class="order-id">Order ID: <span id="orderId">-</span></p></div>
+    <div class="panel"><div class="map-container"><div><h3 id="mapStatusTitle">Preparing your order</h3><p style="color: #666;" id="mapStatusText">We are syncing your latest restaurant and delivery updates.</p></div></div></div>
+    <div class="panel"><div class="status-timeline" id="statusTimeline"></div></div>
+    <div class="driver-card" id="driverCard" style="display: none;"><div class="driver-avatar">R</div><div><h3 id="driverName">CraveKart Rider</h3><div id="driverMeta">Assigned to your order</div><div style="font-size: 13px; margin-top: 6px;">Phone: <span id="driverPhone">-</span></div></div><div class="driver-actions"><button onclick="callDriver()">Call</button><button onclick="chatDriver()">Chat</button><button onclick="shareLocation()">Share</button></div></div>
+    <div class="panel order-details">
       <h2>Order Details</h2>
-
-      <div class="detail-row">
-        <span class="detail-label">Restaurant</span>
-        <span class="detail-value" id="restaurantName">-</span>
-      </div>
-
-      <div class="detail-row">
-        <span class="detail-label">Items</span>
-        <span class="detail-value item-list" id="itemList">-</span>
-      </div>
-
-      <div class="detail-row">
-        <span class="detail-label">Total Amount</span>
-        <span class="detail-value" id="totalAmount">Rs.0</span>
-      </div>
-
-      <div class="detail-row">
-        <span class="detail-label">Delivery Address</span>
-        <span class="detail-value" id="deliveryAddress">-</span>
-      </div>
-
-      <div class="detail-row">
-        <span class="detail-label">Payment Method</span>
-        <span class="detail-value" id="paymentMethod">-</span>
-      </div>
-
-      <div class="detail-row">
-        <span class="detail-label">Estimated Delivery</span>
-        <span class="detail-value" id="estimatedDelivery">-</span>
-      </div>
+      <div class="detail-row"><span class="detail-label">Restaurant</span><span class="detail-value" id="restaurantName">-</span></div>
+      <div class="detail-row"><span class="detail-label">Items</span><span class="detail-value" id="itemList">-</span></div>
+      <div class="detail-row"><span class="detail-label">Total Amount</span><span class="detail-value" id="totalAmount">&#8377;0</span></div>
+      <div class="detail-row"><span class="detail-label">Delivery Address</span><span class="detail-value" id="deliveryAddress">-</span></div>
+      <div class="detail-row"><span class="detail-label">Payment Method</span><span class="detail-value" id="paymentMethod">-</span></div>
+      <div class="detail-row"><span class="detail-label">Estimated Delivery</span><span class="detail-value" id="estimatedDelivery">-</span></div>
     </div>
-
-    <div class="action-buttons">
-      <button class="action-button" onclick="rateOrder()">Rate Order</button>
-      <button class="action-button" onclick="supportChat()">Support</button>
-      <button class="action-button" id="cancelBtn" onclick="cancelOrder()">Cancel Order</button>
-    </div>
+    <div class="action-buttons"><button class="action-button" onclick="rateOrder()">Rate Order</button><button class="action-button" onclick="supportChat()">Support</button><button class="action-button" id="cancelBtn" onclick="cancelOrder()">Cancel Order</button></div>
   </div>
-
   <div class="modal" id="ratingModal">
     <div class="modal-content" style="text-align: center;">
-      <div class="modal-header">
-        <span>Rate Your Order</span>
-        <button class="close-btn" onclick="closeModal('ratingModal')">&times;</button>
-      </div>
+      <div class="modal-header"><span>Rate Your Order</span><button class="close-btn" onclick="closeModal('ratingModal')">&times;</button></div>
       <p style="margin-bottom: 20px;">How was your food?</p>
-      <div style="font-size: 40px; margin-bottom: 20px;">
-        <span class="star" onclick="setRating(1)" style="cursor: pointer;">★</span>
-        <span class="star" onclick="setRating(2)" style="cursor: pointer;">★</span>
-        <span class="star" onclick="setRating(3)" style="cursor: pointer;">★</span>
-        <span class="star" onclick="setRating(4)" style="cursor: pointer;">★</span>
-        <span class="star" onclick="setRating(5)" style="cursor: pointer;">★</span>
-      </div>
-      <textarea id="reviewText" placeholder="Share your feedback..." style="width: 100%; height: 100px; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; margin-bottom: 15px;"></textarea>
+      <div style="font-size: 40px; margin-bottom: 20px;"><span class="star" onclick="setRating(1)" style="cursor: pointer;">&#9733;</span><span class="star" onclick="setRating(2)" style="cursor: pointer;">&#9733;</span><span class="star" onclick="setRating(3)" style="cursor: pointer;">&#9733;</span><span class="star" onclick="setRating(4)" style="cursor: pointer;">&#9733;</span><span class="star" onclick="setRating(5)" style="cursor: pointer;">&#9733;</span></div>
+      <textarea id="reviewText" placeholder="Share your feedback..." style="width: 100%; height: 100px; padding: 10px; border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 15px;"></textarea>
       <button class="btn-primary" onclick="submitRating()">Submit Rating</button>
     </div>
   </div>
-
   <script>
     const API_BASE_URL = "http://localhost:5000/api";
     let currentRating = 0;
     let currentOrder = null;
-
     const statusStages = [
-      { id: 'pending', title: 'Order Placed', icon: '1', description: 'Your order has been received.' },
-      { id: 'confirmed', title: 'Confirmed', icon: '2', description: 'The restaurant accepted your order.' },
-      { id: 'preparing', title: 'Preparing Food', icon: '3', description: 'The kitchen is preparing your meal.' },
-      { id: 'ready', title: 'Ready for Pickup', icon: '4', description: 'Your food is packed and ready.' },
-      { id: 'on_the_way', title: 'On the Way', icon: '5', description: 'Your rider is heading to your address.' },
-      { id: 'delivered', title: 'Delivered', icon: '6', description: 'Your order was delivered.' }
+      { id: "pending", title: "Order Placed", icon: "1", description: "Your order has been received." },
+      { id: "confirmed", title: "Confirmed", icon: "2", description: "The restaurant accepted your order." },
+      { id: "preparing", title: "Preparing Food", icon: "3", description: "The kitchen is preparing your meal." },
+      { id: "ready", title: "Ready for Pickup", icon: "4", description: "Your food is packed and ready." },
+      { id: "on_the_way", title: "On the Way", icon: "5", description: "Your rider is heading to your address." },
+      { id: "delivered", title: "Delivered", icon: "6", description: "Your order was delivered." }
     ];
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      await loadOrderData();
-      displayTimeline();
-      updateDriverCard();
-    });
-
+    document.addEventListener("DOMContentLoaded", async () => { await loadOrderData(); displayTimeline(); updateDriverCard(); });
     async function loadOrderData() {
       const urlParams = new URLSearchParams(window.location.search);
-      const orderId = urlParams.get('orderId');
-      const storedOrder = JSON.parse(localStorage.getItem('lastPlacedOrder') || 'null');
-
-      if (!orderId && !storedOrder?.orderId) {
-        showNotification('Order not found', 'error');
-        setTimeout(() => window.location.href = 'index.html', 1200);
-        return;
-      }
-
+      const orderId = urlParams.get("orderId");
+      const storedOrder = JSON.parse(localStorage.getItem("lastPlacedOrder") || "null");
+      if (!orderId && !storedOrder?.orderId) { showNotification("Order not found", "error"); setTimeout(() => window.location.href = "index.html", 1200); return; }
       const targetOrderId = orderId || storedOrder.orderId;
-
       try {
         const response = await fetch(`${API_BASE_URL}/orders/${targetOrderId}`);
         const order = await response.json();
-
-        if (!response.ok) {
-          throw new Error(order.message || 'Unable to load order');
-        }
-
+        if (!response.ok) throw new Error(order.message || "Unable to load order");
         currentOrder = order;
-        localStorage.setItem('lastPlacedOrder', JSON.stringify(order));
+        localStorage.setItem("lastPlacedOrder", JSON.stringify(order));
         populateOrderDetails();
       } catch (error) {
-        if (storedOrder && storedOrder.orderId === targetOrderId) {
-          currentOrder = storedOrder;
-          populateOrderDetails();
-          return;
-        }
-
-        console.error('Track order error:', error);
-        showNotification('Unable to load tracking details', 'error');
+        if (storedOrder && storedOrder.orderId === targetOrderId) { currentOrder = storedOrder; populateOrderDetails(); return; }
+        console.error("Track order error:", error);
+        showNotification("Unable to load tracking details", "error");
       }
     }
-
     function populateOrderDetails() {
-      if (!currentOrder) {
-        return;
-      }
-
-      const restaurantName = currentOrder.restaurant?.name || 'Restaurant';
+      if (!currentOrder) return;
       const items = Array.isArray(currentOrder.items) ? currentOrder.items : [];
-      const itemLines = items.length
-        ? items.map(item => {
-            const itemName = item.menuItem?.name || item.name || 'Item';
-            const quantity = item.quantity || 1;
-            return `${itemName} x ${quantity}`;
-          }).join('\n')
-        : 'No items available';
-      const addressParts = [
-        currentOrder.deliveryAddress?.street,
-        currentOrder.deliveryAddress?.city,
-        currentOrder.deliveryAddress?.pincode
-      ].filter(Boolean);
-      const estimated = currentOrder.estimatedDeliveryTime
-        ? new Date(currentOrder.estimatedDeliveryTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        : 'Updating soon';
-
-      document.getElementById('orderId').textContent = currentOrder.orderId || '-';
-      document.getElementById('restaurantName').textContent = restaurantName;
-      document.getElementById('itemList').textContent = itemLines;
-      document.getElementById('totalAmount').textContent = `Rs.${currentOrder.finalAmount || currentOrder.totalAmount || 0}`;
-      document.getElementById('deliveryAddress').textContent = addressParts.join(', ') || 'Address not available';
-      document.getElementById('paymentMethod').textContent = formatPaymentMethod(currentOrder.paymentMethod);
-      document.getElementById('estimatedDelivery').textContent = estimated;
-
+      const itemLines = items.length ? items.map((item) => `${item.menuItem?.name || item.name || "Item"} x ${item.quantity || 1}`).join("\n") : "No items available";
+      const addressParts = [currentOrder.deliveryAddress?.street, currentOrder.deliveryAddress?.city, currentOrder.deliveryAddress?.pincode].filter(Boolean);
+      document.getElementById("orderId").textContent = currentOrder.orderId || "-";
+      document.getElementById("restaurantName").textContent = currentOrder.restaurant?.name || "Restaurant";
+      document.getElementById("itemList").textContent = itemLines;
+      document.getElementById("totalAmount").textContent = `₹${currentOrder.finalAmount || currentOrder.totalAmount || 0}`;
+      document.getElementById("deliveryAddress").textContent = addressParts.join(", ") || "Address not available";
+      document.getElementById("paymentMethod").textContent = formatPaymentMethod(currentOrder.paymentMethod);
+      document.getElementById("estimatedDelivery").textContent = currentOrder.estimatedDeliveryTime ? new Date(currentOrder.estimatedDeliveryTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Updating soon";
       const statusText = getStatusMessage(currentOrder.status);
-      document.getElementById('mapStatusTitle').textContent = statusText.title;
-      document.getElementById('mapStatusText').textContent = statusText.text;
-
-      if (currentOrder.status === 'delivered' || currentOrder.status === 'cancelled') {
-        document.getElementById('cancelBtn').style.display = 'none';
-      }
+      document.getElementById("mapStatusTitle").textContent = statusText.title;
+      document.getElementById("mapStatusText").textContent = statusText.text;
+      if (currentOrder.status === "delivered" || currentOrder.status === "cancelled") document.getElementById("cancelBtn").style.display = "none";
     }
-
     function displayTimeline() {
-      const timeline = document.getElementById('statusTimeline');
-      const currentStatusIndex = statusStages.findIndex(stage => stage.id === (currentOrder?.status || 'pending'));
-
+      const timeline = document.getElementById("statusTimeline");
+      const currentStatusIndex = statusStages.findIndex((stage) => stage.id === (currentOrder?.status || "pending"));
       timeline.innerHTML = statusStages.map((stage, index) => {
-        let stepClass = 'timeline-step';
-        if (index < currentStatusIndex) stepClass += ' completed';
-        if (index === currentStatusIndex) stepClass += ' current';
-
-        return `
-          <div class="${stepClass}">
-            <div class="timeline-dot">${stage.icon}</div>
-            <div class="timeline-content">
-              <div class="timeline-title">${stage.title}</div>
-              <div class="timeline-description">${stage.description}</div>
-              <div class="timeline-time">${getTimeForStatus(stage.id)}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
+        let stepClass = "timeline-step";
+        if (index < currentStatusIndex) stepClass += " completed";
+        if (index === currentStatusIndex) stepClass += " current";
+        return `<div class="${stepClass}"><div class="timeline-dot">${stage.icon}</div><div><div class="timeline-title">${stage.title}</div><div class="timeline-description">${stage.description}</div><div class="timeline-time">${getTimeForStatus(stage.id)}</div></div></div>`;
+      }).join("");
     }
-
     function updateDriverCard() {
-      if (!currentOrder) {
-        return;
-      }
-
+      if (!currentOrder) return;
+      const shouldShowDriver = ["ready", "on_the_way", "delivered"].includes(currentOrder.status);
+      if (!shouldShowDriver) { document.getElementById("driverCard").style.display = "none"; return; }
       const driver = currentOrder.deliveryPartner;
-      const shouldShowDriver = ['ready', 'on_the_way', 'delivered'].includes(currentOrder.status);
-      if (!shouldShowDriver) {
-        document.getElementById('driverCard').style.display = 'none';
-        return;
-      }
-
-      document.getElementById('driverCard').style.display = 'flex';
-      document.getElementById('driverName').textContent = driver?.name || 'CraveKart Rider';
-      document.getElementById('driverPhone').textContent = driver?.phone || 'Not assigned yet';
-      document.getElementById('driverMeta').textContent = currentOrder.status === 'delivered'
-        ? 'Order delivered successfully'
-        : 'Assigned to your order';
-      document.querySelector('.driver-avatar').textContent = (driver?.name || 'R').charAt(0).toUpperCase();
+      document.getElementById("driverCard").style.display = "flex";
+      document.getElementById("driverName").textContent = driver?.name || "CraveKart Rider";
+      document.getElementById("driverPhone").textContent = driver?.phone || "Not assigned yet";
+      document.getElementById("driverMeta").textContent = currentOrder.status === "delivered" ? "Order delivered successfully" : "Assigned to your order";
+      document.querySelector(".driver-avatar").textContent = (driver?.name || "R").charAt(0).toUpperCase();
     }
-
     function getTimeForStatus(status) {
-      if (!currentOrder?.createdAt) {
-        return 'Updating...';
-      }
-
+      if (!currentOrder?.createdAt) return "Updating...";
       const createdAt = new Date(currentOrder.createdAt);
       const updatedAt = new Date(currentOrder.updatedAt || currentOrder.createdAt);
       const displayTime = status === currentOrder.status ? updatedAt : createdAt;
-      return displayTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      return displayTime.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
-
     function getStatusMessage(status) {
-      const messages = {
-        pending: {
-          title: 'Order placed successfully',
-          text: 'The restaurant will confirm your order shortly.'
-        },
-        confirmed: {
-          title: 'Order confirmed',
-          text: 'Your restaurant has accepted the order and started processing it.'
-        },
-        preparing: {
-          title: 'Your food is being prepared',
-          text: 'The kitchen is cooking your items right now.'
-        },
-        ready: {
-          title: 'Packed and ready',
-          text: 'Your order is ready and waiting for pickup.'
-        },
-        on_the_way: {
-          title: 'Rider is on the way',
-          text: 'Your delivery partner is bringing your order to your address.'
-        },
-        delivered: {
-          title: 'Order delivered',
-          text: 'Your order has been delivered. Enjoy your meal.'
-        },
-        cancelled: {
-          title: 'Order cancelled',
-          text: 'This order was cancelled.'
-        }
-      };
-
+      const messages = { pending: { title: "Order placed successfully", text: "The restaurant will confirm your order shortly." }, confirmed: { title: "Order confirmed", text: "Your restaurant has accepted the order and started processing it." }, preparing: { title: "Your food is being prepared", text: "The kitchen is cooking your items right now." }, ready: { title: "Packed and ready", text: "Your order is ready and waiting for pickup." }, on_the_way: { title: "Rider is on the way", text: "Your delivery partner is bringing your order to your address." }, delivered: { title: "Order delivered", text: "Your order has been delivered. Enjoy your meal." }, cancelled: { title: "Order cancelled", text: "This order was cancelled." } };
       return messages[status] || messages.pending;
     }
-
-    function formatPaymentMethod(method) {
-      const labels = {
-        card: 'Card',
-        upi: 'UPI',
-        wallet: 'Wallet',
-        cash: 'Cash on Delivery'
-      };
-      return labels[method] || method || '-';
-    }
-
-    function rateOrder() {
-      document.getElementById('ratingModal').classList.add('show');
-    }
-
-    function setRating(rating) {
-      currentRating = rating;
-      document.querySelectorAll('.star').forEach((star, index) => {
-        star.style.color = index < rating ? '#FFD700' : '#999';
-      });
-    }
-
-    function submitRating() {
-      if (!currentRating) {
-        showNotification('Please select a rating', 'info');
-        return;
-      }
-
-      showNotification('Thank you for your rating!', 'success');
-      closeModal('ratingModal');
-    }
-
-    function callDriver() {
-      showNotification('Calling driver...', 'info');
-    }
-
-    function chatDriver() {
-      showNotification('Chat feature coming soon', 'info');
-    }
-
-    function shareLocation() {
-      showNotification('Location shared with driver', 'success');
-    }
-
-    function supportChat() {
-      showNotification('Connecting to support...', 'info');
-    }
-
+    function formatPaymentMethod(method) { const labels = { card: "Card", upi: "UPI", wallet: "Wallet", cash: "Cash on Delivery" }; return labels[method] || method || "-"; }
+    function rateOrder() { document.getElementById("ratingModal").classList.add("show"); }
+    function setRating(rating) { currentRating = rating; document.querySelectorAll(".star").forEach((star, index) => { star.style.color = index < rating ? "#FFD700" : "#999"; }); }
+    function submitRating() { if (!currentRating) { showNotification("Please select a rating", "info"); return; } closeModal("ratingModal"); showNotification("Thank you for your rating!", "success"); }
+    function callDriver() { showNotification("Calling driver...", "info"); }
+    function chatDriver() { showNotification("Chat feature coming soon", "info"); }
+    function shareLocation() { showNotification("Location shared with driver", "success"); }
+    function supportChat() { showNotification("Connecting to support...", "info"); }
     async function cancelOrder() {
-      if (!currentOrder?.orderId) {
-        return;
-      }
-
-      if (!confirm('Are you sure you want to cancel this order?')) {
-        return;
-      }
-
+      if (!currentOrder?.orderId || !confirm("Are you sure you want to cancel this order?")) return;
       try {
-        const response = await fetch(`${API_BASE_URL}/orders/${currentOrder.orderId}/cancel`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' }
-        });
+        const response = await fetch(`${API_BASE_URL}/orders/${currentOrder.orderId}/cancel`, { method: "PATCH", headers: { "Content-Type": "application/json" } });
         const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.message || 'Failed to cancel order');
-        }
-
+        if (!response.ok) throw new Error(data.message || "Failed to cancel order");
         currentOrder = data;
-        localStorage.setItem('lastPlacedOrder', JSON.stringify(data));
-        populateOrderDetails();
-        displayTimeline();
-        updateDriverCard();
-        showNotification('Order cancelled', 'success');
+        localStorage.setItem("lastPlacedOrder", JSON.stringify(data));
+        populateOrderDetails(); displayTimeline(); updateDriverCard(); showNotification("Order cancelled", "success");
       } catch (error) {
-        console.error('Cancel order error:', error);
-        showNotification(error.message || 'Failed to cancel order', 'error');
+        console.error("Cancel order error:", error);
+        showNotification(error.message || "Failed to cancel order", "error");
       }
     }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('show');
-    }
-
-    function showNotification(msg, type) {
-      const notification = document.createElement('div');
-      notification.className = `notification ${type}`;
-      notification.textContent = msg;
-      document.body.appendChild(notification);
-      setTimeout(() => notification.remove(), 2000);
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+    function showNotification(message, type) { const notification = document.createElement("div"); notification.className = `notification ${type}`; notification.textContent = message; document.body.appendChild(notification); setTimeout(() => notification.remove(), 2200); }
   </script>
 </body>
 </html>

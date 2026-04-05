@@ -10,15 +10,31 @@
     body {
       font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
       background:
-        linear-gradient(180deg, rgba(255, 247, 241, 0.94), rgba(255, 255, 255, 0.96)),
-        url('https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1600&q=80') center/cover fixed no-repeat;
+        linear-gradient(145deg, rgba(111, 56, 34, 0.14), rgba(216, 170, 87, 0.1), rgba(252, 248, 242, 0.92)),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80') center/cover fixed no-repeat;
+      position: relative;
+      color: #24140c;
+      isolation: isolate;
     }
-    
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 248, 241, 0.72), rgba(255, 252, 248, 0.9)),
+        radial-gradient(circle at 16% 16%, rgba(255,255,255,0.32), transparent 22%),
+        radial-gradient(circle at 84% 14%, rgba(255,255,255,0.2), transparent 18%);
+      backdrop-filter: blur(10px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
     .dashboard-container { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
     .sidebar {
       background:
-        linear-gradient(180deg, rgba(92, 24, 9, 0.92), rgba(255, 107, 53, 0.86)),
-        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+        linear-gradient(180deg, rgba(47, 24, 15, 0.94), rgba(109, 63, 36, 0.9), rgba(88, 102, 61, 0.82)),
+        url('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
       color: white;
       padding: 20px;
       position: sticky;
@@ -31,7 +47,7 @@
     .sidebar-menu li { margin-bottom: 12px; }
     .sidebar-menu a { color: rgba(255,255,255,0.85); text-decoration: none; display: block; padding: 12px 15px; border-radius: 8px; transition: all 0.3s; cursor: pointer; }
     .sidebar-menu a:hover, .sidebar-menu a.active { background: rgba(255,255,255,0.2); color: white; }
-    
+
     .main-content { padding: 30px; overflow-y: auto; }
     .header {
       display: flex;
@@ -39,31 +55,32 @@
       align-items: center;
       margin-bottom: 30px;
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 245, 240, 0.92)),
-        url('https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+        linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(247, 240, 232, 0.94)),
+        url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
       padding: 20px;
       border-radius: 18px;
-      box-shadow: 0 16px 32px rgba(77,24,8,0.12);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 36px rgba(77,24,8,0.16);
     }
     .header h1 { font-size: 28px; margin: 0; }
     .header-actions { display: flex; gap: 10px; }
-    
+
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
     .stat-card {
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.84);
+      backdrop-filter: blur(16px);
       padding: 20px;
       border-radius: 16px;
       box-shadow: 0 16px 28px rgba(77,24,8,0.08);
-      border-left: 4px solid #ff6b35;
+      border-left: 4px solid #8d5b3a;
     }
     .stat-label { color: #666; font-size: 13px; margin-bottom: 8px; }
-    .stat-value { font-size: 28px; font-weight: 700; color: #ff6b35; }
+    .stat-value { font-size: 28px; font-weight: 700; color: #8d5b3a; }
     .stat-change { font-size: 12px; color: #4caf50; margin-top: 4px; }
-    
+
     .section {
-      background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: blur(14px);
       padding: 25px;
       border-radius: 16px;
       box-shadow: 0 16px 30px rgba(77,24,8,0.08);
@@ -71,58 +88,199 @@
     }
     .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .section-title { font-size: 18px; font-weight: 700; margin: 0; }
-    
+
     .btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
-    .btn-primary { background: linear-gradient(135deg, #ff6b35, #ff9f1c); color: white; }
-    .btn-primary:hover { background: linear-gradient(135deg, #f45d2b, #f68f16); transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, #6d3f24, #b9772b); color: white; }
+    .btn-primary:hover { background: linear-gradient(135deg, #5c341d, #9f6824); transform: translateY(-2px); }
     .btn-secondary { background: #f0f2f5; color: #333; }
     .btn-danger { background: #e53935; color: white; }
     .btn-small { padding: 6px 12px; font-size: 12px; }
-    
+
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-    
+
     .orders-table { width: 100%; border-collapse: collapse; }
-    .orders-table th { padding: 12px; text-align: left; background: #f5f7fb; font-weight: 700; font-size: 13px; color: #666; border-bottom: 2px solid #e0e0e0; }
+    .orders-table th { padding: 12px; text-align: left; background: rgba(248, 242, 235, 0.84); font-weight: 700; font-size: 13px; color: #6d564b; border-bottom: 2px solid #ead8ca; }
     .orders-table td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
     .orders-table tr:hover { background: #f9fafb; }
-    
+
     .status-badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
     .status-pending { background: #fff3e0; color: #e65100; }
     .status-confirmed { background: #e3f2fd; color: #1565c0; }
     .status-preparing { background: #f3e5f5; color: #6a1b9a; }
     .status-ready { background: #e8f5e9; color: #2e7d32; }
     .status-delivered { background: #e0f2f1; color: #00695c; }
-    
+
     .form-group { margin-bottom: 15px; }
     .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #333; font-size: 13px; }
     .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 13px; }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
-    
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: #8d5b3a; box-shadow: 0 0 0 3px rgba(141, 91, 58, 0.12); }
+
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-    
+
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
     .menu-card { border: 1px solid #f1d4c8; border-radius: 14px; overflow: hidden; transition: all 0.3s; background: linear-gradient(180deg, #ffffff, #fff5ef); }
     .menu-card:hover { box-shadow: 0 14px 24px rgba(0,0,0,0.12); transform: translateY(-4px); }
     .menu-card-image { width: 100%; height: 120px; object-fit: cover; background: #f0f2f5; }
     .menu-card-body { padding: 12px; }
     .menu-card-name { font-weight: 700; margin-bottom: 4px; font-size: 13px; }
-    .menu-card-price { color: #ff6b35; font-weight: 700; margin-bottom: 8px; }
+    .menu-card-price { color: #8d5b3a; font-weight: 700; margin-bottom: 8px; }
     .menu-card-actions { display: flex; gap: 6px; }
     .menu-card-actions button { flex: 1; padding: 6px; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: 600; }
-    .btn-edit { background: #2196f3; color: white; }
-    .btn-delete { background: #e53935; color: white; }
-    
+    .btn-edit { background: linear-gradient(135deg, #7c8d52, #58663d); color: white; }
+    .btn-delete { background: linear-gradient(135deg, #6d3f24, #8d5b3a); color: white; }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .analytics-card {
+      background: rgba(255,255,255,0.84);
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 14px 28px rgba(77,24,8,0.08);
+      border: 1px solid rgba(141, 91, 58, 0.08);
+    }
+    .analytics-label {
+      font-size: 13px;
+      color: #6d564b;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .analytics-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #6d3f24;
+    }
+    .analytics-note {
+      font-size: 12px;
+      color: #8b766a;
+      margin-top: 8px;
+    }
+    .analytics-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .analytics-chart-card {
+      margin-bottom: 22px;
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.84);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 28px rgba(77,24,8,0.08);
+      border: 1px solid rgba(141, 91, 58, 0.08);
+    }
+    .analytics-chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .analytics-chart-header p {
+      color: #8b766a;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .analytics-chart-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: #6d564b;
+    }
+    .analytics-chart-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .analytics-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .analytics-dot.revenue { background: #6d3f24; }
+    .analytics-dot.orders { background: #d5a146; }
+    .chart-wrap {
+      overflow-x: auto;
+    }
+    .growth-chart {
+      min-width: 680px;
+      width: 100%;
+      height: 260px;
+      display: block;
+    }
+    .chart-axis-label {
+      font-size: 12px;
+      fill: #8b766a;
+    }
+    .chart-grid-line {
+      stroke: rgba(141, 91, 58, 0.12);
+      stroke-width: 1;
+    }
+    .chart-line-revenue {
+      fill: none;
+      stroke: #6d3f24;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .chart-line-orders {
+      fill: none;
+      stroke: #d5a146;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 8 8;
+    }
+    .chart-point-revenue {
+      fill: #6d3f24;
+    }
+    .chart-point-orders {
+      fill: #d5a146;
+    }
+    .analytics-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .analytics-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(249, 241, 233, 0.9));
+      border: 1px solid rgba(141, 91, 58, 0.08);
+    }
+    .analytics-list-item strong {
+      color: #24140c;
+      font-size: 14px;
+    }
+    .analytics-list-item span {
+      color: #6d3f24;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
     .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; }
     .modal.show { display: flex; align-items: center; justify-content: center; }
     .modal-content { background: white; padding: 30px; border-radius: 12px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .modal-title { font-size: 20px; font-weight: 700; }
     .modal-close { background: none; border: none; font-size: 28px; cursor: pointer; color: #999; }
-    
+
     .empty-state { text-align: center; padding: 40px 20px; color: #999; }
     .empty-state-icon { font-size: 48px; margin-bottom: 10px; }
-    
+
     @media (max-width: 768px) {
       .dashboard-container { grid-template-columns: 1fr; }
       .sidebar { position: fixed; left: -260px; height: auto; }
@@ -135,27 +293,26 @@
 <body>
   <div class="dashboard-container">
     <div class="sidebar">
-      <div class="sidebar-logo">🍽️ CraveKart</div>
+      <div class="sidebar-logo">&#127869;&#65039; CraveKart</div>
       <ul class="sidebar-menu">
-        <li><a href="#dashboard" class="nav-link active" data-tab="dashboard">📊 Dashboard</a></li>
-        <li><a href="#orders" class="nav-link" data-tab="orders">📦 Orders</a></li>
-        <li><a href="#menu" class="nav-link" data-tab="menu">🍽️ Menu Items</a></li>
-        <li><a href="#analytics" class="nav-link" data-tab="analytics">📈 Analytics</a></li>
-        <li><a href="#" class="nav-link" onclick="logout()">🚪 Logout</a></li>
+        <li><a href="#dashboard" class="nav-link active" data-tab="dashboard">&#128202; Dashboard</a></li>
+        <li><a href="#orders" class="nav-link" data-tab="orders">&#128230; Orders</a></li>
+        <li><a href="#menu" class="nav-link" data-tab="menu">&#127869;&#65039; Menu Items</a></li>
+        <li><a href="#analytics" class="nav-link" data-tab="analytics">&#128200; Analytics</a></li>
+        <li><a href="#" class="nav-link" onclick="logout()">&#128682; Logout</a></li>
       </ul>
     </div>
 
     <div class="main-content">
-      <!-- Dashboard Tab -->
       <div id="dashboard" class="tab-content active">
         <div class="header">
-          <div><h1>Restaurant Dashboard</h1><p style="color: #999; margin-top: 5px; font-size: 14px;">Welcome back! 👋</p></div>
-          <div class="header-actions"><button class="btn btn-secondary" onclick="refreshData()">🔄 Refresh</button></div>
+          <div><h1>Restaurant Dashboard</h1><p style="color: #999; margin-top: 5px; font-size: 14px;">Welcome back! &#128075;</p></div>
+          <div class="header-actions"><button class="btn btn-secondary" onclick="refreshData()">&#128260; Refresh</button></div>
         </div>
 
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-label">Today's Orders</div><div class="stat-value" id="todayOrders">0</div><div class="stat-change">Total orders received</div></div>
-          <div class="stat-card"><div class="stat-label">Today's Revenue</div><div class="stat-value" id="todayRevenue">₹0</div><div class="stat-change">From completed orders</div></div>
+          <div class="stat-card"><div class="stat-label">Today's Revenue</div><div class="stat-value" id="todayRevenue">&#8377;0</div><div class="stat-change">From completed orders</div></div>
           <div class="stat-card"><div class="stat-label">Active Orders</div><div class="stat-value" id="activeOrders">0</div><div class="stat-change">Being prepared</div></div>
           <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-value" id="completedOrders">0</div><div class="stat-change">Successfully delivered</div></div>
         </div>
@@ -169,7 +326,6 @@
         </div>
       </div>
 
-      <!-- Orders Tab -->
       <div id="orders" class="tab-content">
         <div class="header">
           <h1>All Orders</h1>
@@ -184,21 +340,22 @@
         </div>
       </div>
 
-      <!-- Menu Tab -->
       <div id="menu" class="tab-content">
         <div class="header"><h1>Menu Items</h1><button class="btn btn-primary" onclick="openAddItemModal()">+ Add New Item</button></div>
         <div class="section"><div id="menuGrid" class="menu-grid"></div></div>
       </div>
 
-      <!-- Analytics Tab -->
       <div id="analytics" class="tab-content">
         <div class="header"><h1>Analytics</h1></div>
-        <div class="section"><p style="color: #999;">Analytics dashboard coming soon...</p></div>
+        <div class="section">
+          <div id="analyticsContent">
+            <p style="color: #999;">Loading analytics...</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Add Item Modal -->
   <div id="addItemModal" class="modal">
     <div class="modal-content">
       <div class="modal-header"><h2 class="modal-title">Add Menu Item</h2><button class="modal-close" onclick="closeModal('addItemModal')">&times;</button></div>
@@ -207,7 +364,7 @@
         <div class="form-group"><label>Description</label><textarea id="itemDesc" rows="2"></textarea></div>
         <div class="form-row">
           <div class="form-group"><label>Category</label><select id="itemCategory" required><option value="">Select Category</option><option value="Appetizers">Appetizers</option><option value="Main Course">Main Course</option><option value="Desserts">Desserts</option><option value="Beverages">Beverages</option><option value="Sides">Sides</option></select></div>
-          <div class="form-group"><label>Price (₹)</label><input type="number" id="itemPrice" min="0" step="10" required></div>
+          <div class="form-group"><label>Price (&#8377;)</label><input type="number" id="itemPrice" min="0" step="10" required></div>
         </div>
         <div class="form-row">
           <div class="form-group"><label>Image URL</label><input type="url" id="itemImage" placeholder="https://example.com/image.jpg"></div>
@@ -218,7 +375,6 @@
     </div>
   </div>
 
-  <!-- Update Order Status Modal -->
   <div id="updateStatusModal" class="modal">
     <div class="modal-content">
       <div class="modal-header"><h2 class="modal-title">Update Order Status</h2><button class="modal-close" onclick="closeModal('updateStatusModal')">&times;</button></div>
@@ -239,15 +395,18 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       const user = JSON.parse(localStorage.getItem('user') || '{}');
-      if (!user.id || user.role !== 'RESTAURANT') window.location.href = 'login.html';
-      
+      if (!user.id || user.role !== 'RESTAURANT') {
+        window.location.href = 'login.html';
+        return;
+      }
+
       loadRestaurantData();
       setupTabNavigation();
       setInterval(loadRestaurantData, 5000);
     });
 
     function setupTabNavigation() {
-      document.querySelectorAll('.nav-link').forEach(link => {
+      document.querySelectorAll('.nav-link[data-tab]').forEach((link) => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
           goToTab(link.dataset.tab);
@@ -256,8 +415,8 @@
     }
 
     function goToTab(tabName) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('.nav-link[data-tab]').forEach((el) => el.classList.remove('active'));
       document.getElementById(tabName).classList.add('active');
       document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
     }
@@ -267,7 +426,7 @@
         const user = JSON.parse(localStorage.getItem('user') || '{}');
         const res = await fetch(`${API_BASE_URL}/restaurants/all`);
         const restaurants = await res.json();
-        currentRestaurant = restaurants.find(restaurant =>
+        currentRestaurant = restaurants.find((restaurant) =>
           restaurant._id === user.restaurantId || restaurant.name === user.restaurantName
         ) || restaurants[0] || {};
 
@@ -275,8 +434,11 @@
           return;
         }
 
-        document.querySelector('.header h1').textContent = `${currentRestaurant.name} Dashboard`;
-        const welcomeText = document.querySelector('.header p');
+        const dashboardHeading = document.querySelector('#dashboard .header h1');
+        const welcomeText = document.querySelector('#dashboard .header p');
+        if (dashboardHeading) {
+          dashboardHeading.textContent = `${currentRestaurant.name} Dashboard`;
+        }
         if (welcomeText) {
           welcomeText.textContent = `Welcome back, ${user.name || 'Partner'}!`;
         }
@@ -289,6 +451,7 @@
         currentOrders = await ordersRes.json();
         updateStats();
         renderOrders();
+        renderAnalytics();
       } catch (err) {
         console.warn('Load error:', err);
       }
@@ -296,13 +459,13 @@
 
     function updateStats() {
       const today = new Date().toDateString();
-      const todayOrders = currentOrders.filter(o => new Date(o.createdAt).toDateString() === today);
-      const activeOrders = currentOrders.filter(o => ['pending', 'confirmed', 'preparing'].includes(o.status));
-      const completedOrders = currentOrders.filter(o => o.status === 'delivered');
+      const todayOrders = currentOrders.filter((o) => new Date(o.createdAt).toDateString() === today);
+      const activeOrders = currentOrders.filter((o) => ['pending', 'confirmed', 'preparing'].includes(o.status));
+      const completedOrders = currentOrders.filter((o) => o.status === 'delivered');
       const revenue = todayOrders.reduce((sum, o) => sum + (o.finalAmount || o.totalAmount || o.total || 0), 0);
 
       document.getElementById('todayOrders').textContent = todayOrders.length;
-      document.getElementById('todayRevenue').textContent = '₹' + revenue;
+      document.getElementById('todayRevenue').textContent = '\u20B9' + revenue;
       document.getElementById('activeOrders').textContent = activeOrders.length;
       document.getElementById('completedOrders').textContent = completedOrders.length;
     }
@@ -310,16 +473,22 @@
     function renderMenuItems() {
       const grid = document.getElementById('menuGrid');
       if (currentMenu.length === 0) {
-        grid.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><div class="empty-state-icon">🍽️</div><p>No menu items yet. Add one to get started!</p></div>';
+        grid.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><div class="empty-state-icon">&#127869;&#65039;</div><p>No menu items yet. Add one to get started!</p></div>';
         return;
       }
 
-      grid.innerHTML = currentMenu.map(item => `
+      grid.innerHTML = currentMenu.map((item) => `
         <div class="menu-card">
-          <img src="${item.image || 'https://via.placeholder.com/180x120?text=Food'}" class="menu-card-image" alt="${item.name}">
+          <img
+            src="${getMenuItemImage(item)}"
+            data-fallback="${getMenuItemFallbackImage(item)}"
+            onerror="applyImageFallback(this)"
+            class="menu-card-image"
+            alt="${item.name}"
+          >
           <div class="menu-card-body">
             <div class="menu-card-name">${item.name}</div>
-            <div class="menu-card-price">₹${item.price}</div>
+            <div class="menu-card-price">\u20B9${item.price}</div>
             <div style="font-size: 12px; color: #666; margin-bottom: 8px;">${item.category}</div>
             <div class="menu-card-actions">
               <button class="btn-edit btn-small" onclick="deleteItem('${item._id}')">Delete</button>
@@ -332,30 +501,241 @@
     function renderOrders() {
       const recentBody = document.getElementById('recentOrdersBody');
       const allBody = document.getElementById('allOrdersBody');
-      
-      const filtered = document.getElementById('orderFilter')?.value 
-        ? currentOrders.filter(o => o.status === document.getElementById('orderFilter').value)
+
+      const filtered = document.getElementById('orderFilter')?.value
+        ? currentOrders.filter((o) => o.status === document.getElementById('orderFilter').value)
         : currentOrders;
 
       const recent = filtered.slice(0, 5);
-      recentBody.innerHTML = recent.length === 0 
+      recentBody.innerHTML = recent.length === 0
         ? '<tr><td colspan="6" style="text-align: center; color: #999;">No orders</td></tr>'
-        : recent.map(o => renderOrderRow(o)).join('');
+        : recent.map((o) => renderOrderRow(o)).join('');
 
       allBody.innerHTML = filtered.length === 0
         ? '<tr><td colspan="6" style="text-align: center; color: #999;">No orders found</td></tr>'
-        : filtered.map(o => renderOrderRow(o)).join('');
+        : filtered.map((o) => renderOrderRow(o)).join('');
+    }
+
+    function renderAnalytics() {
+      const analyticsContent = document.getElementById('analyticsContent');
+      if (!analyticsContent) return;
+
+      const totalRevenue = currentOrders.reduce((sum, order) => sum + (order.finalAmount || order.totalAmount || order.total || 0), 0);
+      const deliveredOrders = currentOrders.filter((order) => order.status === 'delivered');
+      const activeOrders = currentOrders.filter((order) => ['pending', 'confirmed', 'preparing', 'ready'].includes(order.status));
+      const avgOrderValue = currentOrders.length ? Math.round(totalRevenue / currentOrders.length) : 0;
+
+      const categoryMap = {};
+      currentMenu.forEach((item) => {
+        const category = item.category || 'Uncategorized';
+        categoryMap[category] = (categoryMap[category] || 0) + 1;
+      });
+      const topCategories = Object.entries(categoryMap)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+
+      const itemSalesMap = {};
+      currentOrders.forEach((order) => {
+        (order.items || []).forEach((item) => {
+          const itemName = item.name || item.menuItem?.name || 'Item';
+          const qty = Number(item.quantity || 1);
+          itemSalesMap[itemName] = (itemSalesMap[itemName] || 0) + qty;
+        });
+      });
+      const topItems = Object.entries(itemSalesMap)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+
+      const statusCounts = {
+        pending: currentOrders.filter((order) => order.status === 'pending').length,
+        confirmed: currentOrders.filter((order) => order.status === 'confirmed').length,
+        preparing: currentOrders.filter((order) => order.status === 'preparing').length,
+        ready: currentOrders.filter((order) => order.status === 'ready').length,
+        delivered: deliveredOrders.length
+      };
+
+      const growthData = buildGrowthData();
+      const growthChart = renderGrowthChart(growthData);
+      const revenueGrowth = growthData.length > 1
+        ? growthData[growthData.length - 1].revenue - growthData[0].revenue
+        : 0;
+
+      analyticsContent.innerHTML = `
+        <div class="analytics-chart-card">
+          <div class="analytics-chart-header">
+            <div>
+              <h3 class="section-title">Growth Trend</h3>
+              <p>Revenue and order activity across the last 7 days for this restaurant.</p>
+            </div>
+            <div class="analytics-chart-legend">
+              <span><i class="analytics-dot revenue"></i> Revenue</span>
+              <span><i class="analytics-dot orders"></i> Orders</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            ${growthChart}
+          </div>
+          <div class="analytics-note">
+            ${revenueGrowth >= 0 ? 'Upward' : 'Downward'} revenue movement of &#8377;${Math.abs(revenueGrowth)} over this period.
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <div class="analytics-label">Total Revenue</div>
+            <div class="analytics-value">&#8377;${totalRevenue}</div>
+            <div class="analytics-note">Across all restaurant orders</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-label">Average Order Value</div>
+            <div class="analytics-value">&#8377;${avgOrderValue}</div>
+            <div class="analytics-note">Based on ${currentOrders.length} total orders</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-label">Delivered Orders</div>
+            <div class="analytics-value">${deliveredOrders.length}</div>
+            <div class="analytics-note">Completed successfully</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-label">Active Pipeline</div>
+            <div class="analytics-value">${activeOrders.length}</div>
+            <div class="analytics-note">Orders still in progress</div>
+          </div>
+        </div>
+
+        <div class="analytics-split">
+          <div>
+            <h3 class="section-title">Order Status Breakdown</h3>
+            <div class="analytics-list">
+              <div class="analytics-list-item"><strong>Pending</strong><span>${statusCounts.pending}</span></div>
+              <div class="analytics-list-item"><strong>Confirmed</strong><span>${statusCounts.confirmed}</span></div>
+              <div class="analytics-list-item"><strong>Preparing</strong><span>${statusCounts.preparing}</span></div>
+              <div class="analytics-list-item"><strong>Ready</strong><span>${statusCounts.ready}</span></div>
+              <div class="analytics-list-item"><strong>Delivered</strong><span>${statusCounts.delivered}</span></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-title">Top Menu Categories</h3>
+            <div class="analytics-list">
+              ${topCategories.length
+                ? topCategories.map(([category, count]) => `<div class="analytics-list-item"><strong>${category}</strong><span>${count} items</span></div>`).join('')
+                : '<div class="analytics-list-item"><strong>No categories yet</strong><span>0 items</span></div>'}
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <h3 class="section-title">Best Selling Items</h3>
+          <div class="analytics-list">
+            ${topItems.length
+              ? topItems.map(([name, qty]) => `<div class="analytics-list-item"><strong>${name}</strong><span>${qty} sold</span></div>`).join('')
+              : '<div class="analytics-list-item"><strong>No sales data yet</strong><span>0 sold</span></div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildGrowthData() {
+      const days = 7;
+      const today = new Date();
+      const data = [];
+
+      for (let offset = days - 1; offset >= 0; offset -= 1) {
+        const date = new Date(today);
+        date.setHours(0, 0, 0, 0);
+        date.setDate(today.getDate() - offset);
+
+        const nextDate = new Date(date);
+        nextDate.setDate(date.getDate() + 1);
+
+        const dayOrders = currentOrders.filter((order) => {
+          const created = new Date(order.createdAt || order.updatedAt || Date.now());
+          return created >= date && created < nextDate;
+        });
+
+        data.push({
+          label: date.toLocaleDateString('en-IN', { weekday: 'short' }),
+          revenue: dayOrders.reduce((sum, order) => sum + (order.finalAmount || order.totalAmount || order.total || 0), 0),
+          orders: dayOrders.length
+        });
+      }
+
+      return data;
+    }
+
+    function renderGrowthChart(data) {
+      const width = 720;
+      const height = 260;
+      const paddingLeft = 42;
+      const paddingRight = 18;
+      const paddingTop = 20;
+      const paddingBottom = 42;
+      const chartWidth = width - paddingLeft - paddingRight;
+      const chartHeight = height - paddingTop - paddingBottom;
+      const maxValue = Math.max(
+        1,
+        ...data.map((point) => point.revenue),
+        ...data.map((point) => point.orders * 100)
+      );
+
+      const xStep = data.length > 1 ? chartWidth / (data.length - 1) : chartWidth;
+      const yFor = (value) => paddingTop + chartHeight - ((value / maxValue) * chartHeight);
+
+      const revenuePoints = data.map((point, index) => {
+        const x = paddingLeft + (index * xStep);
+        const y = yFor(point.revenue);
+        return { x, y, label: point.label, raw: point.revenue };
+      });
+
+      const orderPoints = data.map((point, index) => {
+        const x = paddingLeft + (index * xStep);
+        const y = yFor(point.orders * 100);
+        return { x, y, label: point.label, raw: point.orders };
+      });
+
+      const revenuePath = revenuePoints.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ');
+      const ordersPath = orderPoints.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ');
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
+        const y = paddingTop + chartHeight - (ratio * chartHeight);
+        return `<line class="chart-grid-line" x1="${paddingLeft}" y1="${y}" x2="${width - paddingRight}" y2="${y}"></line>`;
+      }).join('');
+
+      const xLabels = data.map((point, index) => {
+        const x = paddingLeft + (index * xStep);
+        return `<text class="chart-axis-label" x="${x}" y="${height - 14}" text-anchor="middle">${point.label}</text>`;
+      }).join('');
+
+      const revenueDots = revenuePoints.map((point) =>
+        `<circle class="chart-point-revenue" cx="${point.x}" cy="${point.y}" r="5"><title>${point.label}: Rs.${point.raw}</title></circle>`
+      ).join('');
+
+      const orderDots = orderPoints.map((point) =>
+        `<circle class="chart-point-orders" cx="${point.x}" cy="${point.y}" r="5"><title>${point.label}: ${point.raw} orders</title></circle>`
+      ).join('');
+
+      return `
+        <svg class="growth-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-label="Restaurant growth chart">
+          ${gridLines}
+          <path class="chart-line-revenue" d="${revenuePath}"></path>
+          <path class="chart-line-orders" d="${ordersPath}"></path>
+          ${revenueDots}
+          ${orderDots}
+          ${xLabels}
+        </svg>
+      `;
     }
 
     function renderOrderRow(order) {
-      const items = (order.items || []).map(i => i.name || i.menuItem?.name || 'Item').join(', ') || 'Items';
+      const items = (order.items || []).map((i) => i.name || i.menuItem?.name || 'Item').join(', ') || 'Items';
       const amount = order.finalAmount || order.totalAmount || order.total || 0;
       return `
         <tr>
           <td><strong>${order.orderId}</strong></td>
           <td>${order.userName || order.user?.name || 'Customer'}</td>
           <td>${items}</td>
-          <td>₹${amount}</td>
+          <td>\u20B9${amount}</td>
           <td><span class="status-badge status-${order.status}">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</span></td>
           <td><button class="btn btn-primary btn-small" onclick="openStatusModal('${order._id}', '${order.status}')">Update</button></td>
         </tr>
@@ -365,7 +745,49 @@
     function filterOrders() { renderOrders(); }
     function openAddItemModal() { document.getElementById('addItemModal').classList.add('show'); }
     function closeModal(modalId) { document.getElementById(modalId).classList.remove('show'); }
-    function openStatusModal(orderId, currentStatus) { selectedOrderId = orderId; document.getElementById('newStatus').value = currentStatus; document.getElementById('updateStatusModal').classList.add('show'); }
+    function applyImageFallback(imageEl) {
+      const fallback = imageEl.dataset.fallback;
+      if (!fallback || imageEl.dataset.fallbackApplied === 'true') {
+        return;
+      }
+      imageEl.dataset.fallbackApplied = 'true';
+      imageEl.src = fallback;
+    }
+    function getMenuItemImage(item) {
+      return item.image || getMenuItemFallbackImage(item);
+    }
+    function getMenuItemFallbackImage(item) {
+      const text = `${item.name || ''} ${item.category || ''} ${item.description || ''}`.toLowerCase();
+
+      if (text.includes('pizza')) {
+        return 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('burger')) {
+        return 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('biryani') || text.includes('curry') || text.includes('paneer') || text.includes('naan')) {
+        return 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('noodle') || text.includes('fried rice') || text.includes('wok') || text.includes('chinese')) {
+        return 'https://images.unsplash.com/photo-1617622141573-1d6a6f43fbbc?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('cake') || text.includes('dessert') || text.includes('bakery') || text.includes('pastry')) {
+        return 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('coffee') || text.includes('tea') || text.includes('beverage') || text.includes('juice')) {
+        return 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80';
+      }
+      if (text.includes('breakfast') || text.includes('pancake') || text.includes('toast') || text.includes('egg')) {
+        return 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80';
+      }
+
+      return 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80';
+    }
+    function openStatusModal(orderId, currentStatus) {
+      selectedOrderId = orderId;
+      document.getElementById('newStatus').value = currentStatus;
+      document.getElementById('updateStatusModal').classList.add('show');
+    }
 
     async function handleAddItem(e) {
       e.preventDefault();
@@ -373,8 +795,12 @@
         name: document.getElementById('itemName').value,
         description: document.getElementById('itemDesc').value,
         category: document.getElementById('itemCategory').value,
-        price: parseInt(document.getElementById('itemPrice').value),
-        image: document.getElementById('itemImage').value || 'https://via.placeholder.com/180x120?text=Food',
+        price: parseInt(document.getElementById('itemPrice').value, 10),
+        image: document.getElementById('itemImage').value || getMenuItemFallbackImage({
+          name: document.getElementById('itemName').value,
+          category: document.getElementById('itemCategory').value,
+          description: document.getElementById('itemDesc').value
+        }),
         isVeg: document.getElementById('itemType').value === 'true',
         restaurant: currentRestaurant._id
       };
@@ -389,10 +815,10 @@
           closeModal('addItemModal');
           e.target.reset();
           loadRestaurantData();
-          alert('✅ Item added successfully!');
+          alert('Item added successfully!');
         }
       } catch (err) {
-        alert('❌ Error adding item');
+        alert('Error adding item');
       }
     }
 
@@ -401,7 +827,7 @@
       const status = document.getElementById('newStatus').value;
 
       try {
-        const orderId = currentOrders.find(o => o._id === selectedOrderId)?.orderId;
+        const orderId = currentOrders.find((o) => o._id === selectedOrderId)?.orderId;
         const res = await fetch(`${API_BASE_URL}/orders/${orderId}/status`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
@@ -410,10 +836,10 @@
         if (res.ok) {
           closeModal('updateStatusModal');
           loadRestaurantData();
-          alert('✅ Order status updated!');
+          alert('Order status updated!');
         }
       } catch (err) {
-        alert('❌ Error updating order');
+        alert('Error updating order');
       }
     }
 
@@ -428,7 +854,13 @@
     }
 
     function refreshData() { loadRestaurantData(); }
-    function logout() { if (confirm('Logout?')) { localStorage.removeItem('user'); window.location.href = 'index.html'; } }
+    function logout() {
+      if (confirm('Logout?')) {
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        window.location.href = 'index.html';
+      }
+    }
   </script>
 </body>
 </html>

@@ -2,7 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const User = require('../models/UpdatedUser');
 const Restaurant = require('../models/Restaurant');
-const { generateToken } = require('../middleware/auth');
+const { authMiddleware, generateToken } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -183,6 +183,56 @@ router.get('/profile', async (req, res) => {
     res.json(user);
   } catch (error) {
     res.status(401).json({ message: 'Invalid token' });
+  }
+});
+
+// Update current user profile
+router.put('/profile', authMiddleware, async (req, res) => {
+  try {
+    const { name, phone, address } = req.body;
+    const user = await User.findById(req.userId);
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    if (typeof name === 'string' && name.trim()) {
+      user.name = name.trim();
+    }
+
+    if (typeof phone === 'string') {
+      user.phone = phone.trim();
+    }
+
+    if (typeof address === 'string') {
+      const trimmedAddress = address.trim();
+      user.addresses = trimmedAddress ? [{
+        label: 'Home',
+        street: trimmedAddress,
+        city: '',
+        pincode: '',
+        isDefault: true
+      }] : [];
+    }
+
+    await user.save();
+
+    res.json({
+      message: 'Profile updated successfully',
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone || '',
+        address: user.addresses?.[0]?.street || '',
+        role: user.role,
+        restaurantName: user.restaurantName,
+        restaurantId: user.restaurantId
+      }
+    });
+  } catch (error) {
+    console.error('Profile update error:', error);
+    res.status(500).json({ message: 'Failed to update profile', error: error.message });
   }
 });
 

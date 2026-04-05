@@ -53,14 +53,15 @@ router.get('/restaurants', async (req, res) => {
     // Add engagement stats and revenue
     const restaurantsWithStats = await Promise.all(
       restaurants.map(async (restaurant) => {
+        const restaurantEntityId = restaurant.restaurantId || restaurant._id;
         // Total orders for the restaurant
         const totalOrders = await Order.countDocuments({
-          restaurant: restaurant._id
+          restaurant: restaurantEntityId
         });
 
         // Total revenue
         const revenueData = await Order.aggregate([
-          { $match: { restaurant: restaurant._id } },
+          { $match: { restaurant: restaurantEntityId } },
           { $group: { _id: null, totalRevenue: { $sum: '$finalAmount' } } }
         ]);
         const totalRevenue = revenueData[0]?.totalRevenue || 0;
@@ -70,8 +71,8 @@ router.get('/restaurants', async (req, res) => {
 
         return {
           _id: restaurant._id,
-          name: restaurant.name,
-          restaurantName: restaurant.restaurantName,
+          name: restaurant.name || restaurant.restaurantName,
+          restaurantName: restaurant.restaurantName || restaurant.name,
           ownerName: restaurant.ownerName,
           isActive: restaurant.isActive,
           email: restaurant.email,
@@ -134,15 +135,16 @@ router.get('/analytics', async (req, res) => {
     const lowEngagementRestaurants = [];
 
     for (let restaurant of allRestaurants) {
+      const restaurantEntityId = restaurant.restaurantId || restaurant._id;
       const recentOrders = await Order.countDocuments({
-        restaurant: restaurant._id,
+        restaurant: restaurantEntityId,
         createdAt: { $gte: thirtyDaysAgo }
       });
 
       if (recentOrders < 5) {
         lowEngagementRestaurants.push({
           _id: restaurant._id,
-          name: restaurant.restaurantName,
+          name: restaurant.restaurantName || restaurant.name,
           orders: recentOrders,
           rating: 4.5
         });

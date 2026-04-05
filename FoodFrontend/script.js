@@ -302,13 +302,13 @@ function viewCart() {
         <tr>
           <td>${item.name}</td>
           <td>
-            <button onclick="updateCartQuantity(${index}, -1)">-</button>
+            <button class="btn-primary" style="width:auto; padding: 4px 10px; min-width: 32px;" onclick="updateCartQuantity(${index}, -1)">-</button>
             ${item.quantity}
-            <button onclick="updateCartQuantity(${index}, 1)">+</button>
+            <button class="btn-primary" style="width:auto; padding: 4px 10px; min-width: 32px;" onclick="updateCartQuantity(${index}, 1)">+</button>
           </td>
           <td>₹${item.price}</td>
           <td>₹${itemTotal}</td>
-          <td><button onclick="removeFromCart(${index})">Remove</button></td>
+          <td><button class="btn-primary" style="width:auto; padding: 8px 14px;" onclick="removeFromCart(${index})">Remove</button></td>
         </tr>
       `;
     });

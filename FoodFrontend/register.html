@@ -14,13 +14,26 @@
     body {
       font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
       background:
-        linear-gradient(135deg, rgba(255, 122, 69, 0.92), rgba(255, 195, 0, 0.86), rgba(255, 76, 109, 0.86)),
-        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        linear-gradient(135deg, rgba(110, 53, 31, 0.28), rgba(209, 164, 75, 0.2), rgba(247, 241, 232, 0.2)),
+        url('https://tse3.mm.bing.net/th/id/OIP.FmbwTzgKGHKA5u9T4jNpUAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3') center/cover no-repeat;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25), transparent 28%),
+        radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.18), transparent 24%),
+        radial-gradient(circle at 30% 78%, rgba(255, 255, 255, 0.2), transparent 32%),
+        radial-gradient(circle at 82% 82%, rgba(255, 255, 255, 0.12), transparent 22%);
+      pointer-events: none;
     }
 
     .auth-container {
@@ -29,7 +42,9 @@
       padding: 50px 40px;
       width: 100%;
       max-width: 520px;
-      box-shadow: 0 24px 70px rgba(92, 32, 0, 0.28);
+      box-shadow: 0 24px 70px rgba(58, 32, 16, 0.28);
+      position: relative;
+      z-index: 1;
     }
 
     .auth-header {
@@ -40,12 +55,12 @@
     .auth-header h1 {
       font-size: 28px;
       margin-bottom: 8px;
-      color: #333;
+      color: #2b160d;
     }
 
     .auth-header p {
       font-size: 14px;
-      color: #666;
+      color: #5c5049;
     }
 
     .role-selector {
@@ -67,8 +82,9 @@
 
     .role-option.selected,
     .role-option:hover {
-      border-color: #ff6b35;
-      background: #fff1e8;
+      border-color: #8d5b3a;
+      background: #f8efe4;
+      transform: translateY(-2px);
     }
 
     .role-option input {
@@ -89,37 +105,45 @@
       font-weight: 600;
       display: block;
       margin-bottom: 6px;
+      color: #333;
     }
 
     .form-group input {
       width: 100%;
       padding: 12px;
       border-radius: 8px;
-      border: 1px solid #ddd;
+      border: 1px solid #ecd8ca;
       font-size: 14px;
     }
 
     .form-group input:focus {
       outline: none;
-      border-color: #ff6b35;
-      box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
+      border-color: #8d5b3a;
+      box-shadow: 0 0 0 3px rgba(141, 91, 58, 0.18);
     }
 
     .auth-btn {
       width: 100%;
       padding: 14px;
-      border-radius: 8px;
+      border-radius: 10px;
       border: none;
-      background: linear-gradient(135deg, #ff6b35, #ff9f1c, #ff4d6d);
+      background: linear-gradient(135deg, #6d3f24, #b9772b, #58663d);
       color: white;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       margin-top: 10px;
+      transition: all 0.3s;
     }
 
     .auth-btn:hover {
-      opacity: 0.92;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(88, 102, 61, 0.24);
+    }
+
+    .auth-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .message {
@@ -130,24 +154,31 @@
       font-size: 13px;
     }
 
+    .message.show {
+      display: block;
+    }
+
     .error {
-      background: #ffecec;
+      background: #ffebee;
       color: #c62828;
+      border-left: 4px solid #c62828;
     }
 
     .success {
       background: #e8f5e9;
       color: #2e7d32;
+      border-left: 4px solid #2e7d32;
     }
 
     .footer {
       text-align: center;
       margin-top: 20px;
       font-size: 14px;
+      color: #666;
     }
 
     .footer a {
-      color: #ff6b35;
+      color: #8d5b3a;
       text-decoration: none;
       font-weight: bold;
     }
@@ -170,56 +201,56 @@
     <div class="role-selector">
       <div class="role-option selected" onclick="selectRole('USER', this)">
         <input type="radio" id="register-role-user" name="role" value="USER" checked>
-        <div class="role-icon">👤</div>
+        <div class="role-icon">&#128100;</div>
         Customer
       </div>
 
       <div class="role-option" onclick="selectRole('RESTAURANT', this)">
         <input type="radio" id="register-role-restaurant" name="role" value="RESTAURANT">
-        <div class="role-icon">🍽️</div>
+        <div class="role-icon">&#127869;&#65039;</div>
         Restaurant
       </div>
     </div>
 
     <form id="registerForm">
       <div class="form-group">
-        <label>Full Name</label>
+        <label for="name">Full Name</label>
         <input type="text" id="name" required>
       </div>
 
       <div class="restaurant-fields" id="restaurantFields">
         <div class="form-group">
-          <label>Owner Name</label>
+          <label for="ownerName">Owner Name</label>
           <input type="text" id="ownerName">
         </div>
 
         <div class="form-group">
-          <label>Restaurant Name</label>
+          <label for="restaurantName">Restaurant Name</label>
           <input type="text" id="restaurantName">
         </div>
       </div>
 
       <div class="form-group">
-        <label>Email</label>
+        <label for="email">Email</label>
         <input type="email" id="email" required>
       </div>
 
       <div class="form-group">
-        <label>Phone</label>
+        <label for="phone">Phone</label>
         <input type="tel" id="phone">
       </div>
 
       <div class="form-group">
-        <label>Password</label>
-        <input type="password" id="password" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" required minlength="6">
       </div>
 
       <div class="form-group">
-        <label>Confirm Password</label>
-        <input type="password" id="confirmPassword" required>
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" required minlength="6">
       </div>
 
-      <button type="submit" class="auth-btn">Register</button>
+      <button type="submit" class="auth-btn" id="registerBtn">Register</button>
     </form>
 
     <div class="footer">
@@ -231,15 +262,33 @@
     const API_BASE_URL = "http://localhost:5000/api";
 
     function selectRole(role, element) {
-      document.querySelectorAll('.role-option').forEach(el => el.classList.remove('selected'));
-      element.classList.add('selected');
+      document.querySelectorAll(".role-option").forEach((el) => el.classList.remove("selected"));
+      element.classList.add("selected");
       document.getElementById(`register-role-${role.toLowerCase()}`).checked = true;
 
+      const isRestaurant = role === "RESTAURANT";
       const fields = document.getElementById("restaurantFields");
-      fields.style.display = role === "RESTAURANT" ? "block" : "none";
+      const ownerName = document.getElementById("ownerName");
+      const restaurantName = document.getElementById("restaurantName");
+
+      fields.style.display = isRestaurant ? "block" : "none";
+      ownerName.required = isRestaurant;
+      restaurantName.required = isRestaurant;
     }
 
-    document.getElementById("registerForm").addEventListener("submit", async function(e) {
+    function showMessage(type, message) {
+      const errorMsg = document.getElementById("errorMsg");
+      const successMsg = document.getElementById("successMsg");
+
+      errorMsg.classList.remove("show");
+      successMsg.classList.remove("show");
+
+      const target = type === "error" ? errorMsg : successMsg;
+      target.textContent = message;
+      target.classList.add("show");
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const name = document.getElementById("name").value.trim();
@@ -248,67 +297,67 @@
       const password = document.getElementById("password").value.trim();
       const confirmPassword = document.getElementById("confirmPassword").value.trim();
       const role = document.querySelector('input[name="role"]:checked').value;
+      const ownerName = document.getElementById("ownerName").value.trim();
+      const restaurantName = document.getElementById("restaurantName").value.trim();
+      const registerBtn = document.getElementById("registerBtn");
 
-      if (password !== confirmPassword) {
-        showError("Passwords do not match");
+      if (!name || !email || !password || !confirmPassword) {
+        showMessage("error", "Please fill in all required fields.");
         return;
       }
 
-      const body = { name, email, phone, password, role };
-
-      if (role === "RESTAURANT") {
-        body.ownerName = document.getElementById("ownerName").value.trim();
-        body.restaurantName = document.getElementById("restaurantName").value.trim();
-
-        if (!body.ownerName || !body.restaurantName) {
-          showError("Please fill restaurant details");
-          return;
-        }
+      if (password !== confirmPassword) {
+        showMessage("error", "Passwords do not match.");
+        return;
       }
+
+      if (role === "RESTAURANT" && (!ownerName || !restaurantName)) {
+        showMessage("error", "Owner name and restaurant name are required for restaurant accounts.");
+        return;
+      }
+
+      registerBtn.disabled = true;
 
       try {
         const response = await fetch(`${API_BASE_URL}/auth/register`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body)
+          body: JSON.stringify({
+            name,
+            email,
+            phone,
+            password,
+            role,
+            ownerName: role === "RESTAURANT" ? ownerName : "",
+            restaurantName: role === "RESTAURANT" ? restaurantName : ""
+          })
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-          showError(data.message || "Registration failed");
+          showMessage("error", data.message || "Registration failed.");
           return;
         }
 
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
-
-        showSuccess("Account created successfully!");
+        showMessage("success", "Registration successful. Redirecting...");
 
         setTimeout(() => {
-          if (role === "RESTAURANT") {
+          if (data.user.role === "RESTAURANT") {
             window.location.href = "restaurant-dashboard.html";
           } else {
             window.location.href = "index.html";
           }
         }, 1200);
       } catch (error) {
-        showError("Server error. Try again.");
+        console.error("Registration error:", error);
+        showMessage("error", "Connection error. Please try again.");
+      } finally {
+        registerBtn.disabled = false;
       }
     });
-
-    function showError(msg) {
-      const el = document.getElementById("errorMsg");
-      el.textContent = msg;
-      el.style.display = "block";
-      setTimeout(() => el.style.display = "none", 4000);
-    }
-
-    function showSuccess(msg) {
-      const el = document.getElementById("successMsg");
-      el.textContent = msg;
-      el.style.display = "block";
-    }
   </script>
 </body>
 </html>
